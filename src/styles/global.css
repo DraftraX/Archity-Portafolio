@@ -7,8 +7,8 @@
   --font-hand: "Just Me Again Down Here", "Segoe Print", "Bradley Hand", cursive;
   --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
 
-  --color-accent: #2b57d6;
-  --color-accent-dark: #1e42b0;
+  --color-accent: #086bfa;
+  --color-accent-dark: #0752c4;
   --color-accent-soft: #edf2ff;
 }
 
@@ -16,26 +16,26 @@
 :root,
 .t-creative-artsy {
   --ca-surface: #fdfdfb;
-  --ca-ink: #191510;
-  --ca-gray: #857b69;
-  --ca-chrome: #ece3d1;
-  --ca-tick: #c0b49d;
+  --ca-ink: #080f20;
+  --ca-gray: #66758b;
+  --ca-chrome: #e7effb;
+  --ca-tick: #b8c9e2;
   --ca-grid-line: #1915100f;
   --ca-grid-dot: #19151029;
-  --ca-blue: #2b57d6;
-  --ca-cyan: #b7c6ef;
-  --ca-yellow: #f7c948;
-  --ca-yellow-soft: #f3e2ad;
-  --ca-tan: #f3e2ad;
+  --ca-blue: #086bfa;
+  --ca-cyan: #c7ddff;
+  --ca-yellow: #cfe1ff;
+  --ca-yellow-soft: #e8f1ff;
+  --ca-tan: #e8f1ff;
   --ca-magenta: #ff4d8d;
   --ca-pink: #ff4d8d;
   --ca-green: #16b06a;
   --ca-mint: #a9dfc6;
   --ca-pink-soft: #ffc6da;
   --ca-purple: #a9dfc6;
-  --ca-orange: #ff6a35;
+  --ca-orange: #086bfa;
   --ca-brown: #5c3a2e;
-  --ca-star: #f7c948;
+  --ca-star: #086bfa;
   font-family: "Inter", system-ui, sans-serif;
 }
 

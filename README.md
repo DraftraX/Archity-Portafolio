@@ -99,6 +99,9 @@ Nuestra metodología combina **arquitectura de sistemas resiliente**, **automati
 * **Peru Builds** — *JFS Inversiones Inmobiliarias S.A.C.*
 * **Consorcio Grupo Pineda** — *MATEPCO · ROCAFER · SERVIPIPA · PRINCOR*
 * **Centro Hemodador Regional de Loreto** — *Banco de Sangre Regional Tipo II*
+* **Ikigai Condominio Campestre**
+
+Las 15 variantes pixeladas del fantasmita de Archity están en `public/mascot/`. Para regenerarlas, ejecuta `node scripts/generate-mascots.mjs`.
 
 ---
 

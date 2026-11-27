@@ -1,0 +1,29 @@
+---
+import { trustedClients } from "../data/portfolioData";
+---
+
+<section id="clients" aria-labelledby="trusted-title" class="scroll-mt-24 border-y border-[var(--ca-ink)]/10 bg-white px-4 py-12 sm:px-8 lg:px-16">
+  <div class="mx-auto max-w-6xl">
+    <div class="flex flex-col gap-2 text-center sm:text-left">
+      <p class="ca-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--ca-blue)]" data-es="Marcas con las que trabajamos" data-en="Brands we work with">Marcas con las que trabajamos</p>
+      <h2 id="trusted-title" class="ca-display text-4xl uppercase leading-none text-[var(--ca-ink)] sm:text-5xl" data-es="Confiado por" data-en="Trusted by">Confiado por</h2>
+    </div>
+    <ul class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+      {trustedClients.map((brand) => (
+        <li class="min-w-0">
+          {brand.link ? (
+            <a href={brand.link} aria-label={`Ver proyecto de ${brand.name}`} class="flex h-full min-h-40 flex-col items-center justify-center gap-2 border border-[var(--ca-ink)]/10 bg-white p-4 transition-colors hover:border-[var(--ca-blue)]">
+              <img src={brand.logo} alt={brand.name} class="h-20 w-full object-contain" loading="lazy" />
+              <span class="text-center text-xs font-semibold text-[var(--ca-ink)]/75">{brand.name}</span>
+            </a>
+          ) : (
+            <div class="flex h-full min-h-40 flex-col items-center justify-center gap-2 border border-[var(--ca-ink)]/10 bg-white p-4">
+              <img src={brand.logo} alt={brand.name} class="h-28 w-full object-contain" loading="lazy" />
+              <span class="text-center text-xs font-semibold text-[var(--ca-ink)]/75">{brand.name}</span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

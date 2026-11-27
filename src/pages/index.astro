@@ -3,11 +3,12 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import LetsTalkSection from "../components/LetsTalkSection.astro";
 import Footer from "../components/Footer.astro";
+import TrustedBy from "../components/TrustedBy.astro";
+import MascotGallery from "../components/MascotGallery.astro";
 import {
   heroData,
   bioData,
   projectsData,
-  trustedClients,
 } from "../data/portfolioData";
 
 const splashBubble1 = Array.from("Oh, hello!").map((ch, i) => ({
@@ -63,14 +64,14 @@ const rippedClips = [
         <div class="ca-float-left absolute left-[12%] top-[52%]">
           <span class="flex items-center justify-center rounded-full bg-[var(--ca-orange)] p-1.5 h-20 w-20">
             <span class="relative overflow-hidden h-full w-full rounded-full">
-              <img src={heroData.media0} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+              <img src={heroData.media0} alt="" loading="lazy" class="absolute inset-0 h-full w-full bg-[#e8f1ff] object-contain p-1" />
             </span>
           </span>
         </div>
         <div class="ca-float-right absolute right-[12%] top-[56%]">
           <span class="flex items-center justify-center rounded-full bg-[var(--ca-orange)] p-1.5 h-20 w-20">
             <span class="relative overflow-hidden h-full w-full rounded-full">
-              <img src={heroData.media1} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+              <img src={heroData.media1} alt="" loading="lazy" class="absolute inset-0 h-full w-full bg-[#e8f1ff] object-contain p-1" />
             </span>
           </span>
         </div>
@@ -91,6 +92,8 @@ const rippedClips = [
               <path d="M9 9c14-2.5 32-2.5 46 0"></path>
             </svg>
           </div>
+
+          <img src={heroData.media1} alt="Fantasmita pixelado de Archity programando" class="mt-3 h-24 w-32 object-contain lg:hidden" />
 
           <!-- Píldoras en móvil que caen desde arriba -->
           <div class="mt-4 flex flex-wrap justify-center gap-2 lg:hidden">
@@ -312,7 +315,7 @@ const rippedClips = [
             <span aria-hidden="true" class="absolute -left-4 -top-2 z-10 h-5 w-16 -rotate-[38deg] bg-[var(--ca-cyan)]/70 shadow-[0_1px_3px_rgba(17,18,18,0.15)]"></span>
             <span aria-hidden="true" class="absolute -right-4 -top-2 z-10 h-5 w-16 rotate-[38deg] bg-[var(--ca-yellow-soft)]/70 shadow-[0_1px_3px_rgba(17,18,18,0.15)]"></span>
             <div class="aspect-[4/5] w-full overflow-hidden">
-              <img src={bioData.photo0.src} alt={bioData.photo0.captionEn} loading="lazy" class="h-full w-full object-cover" />
+              <img src={bioData.photo0.src} alt="Fantasmita de Archity con capa" loading="lazy" class="h-full w-full bg-[#e8f1ff] object-contain p-3" />
             </div>
             <figcaption class="ca-hand mt-1 text-center text-lg leading-tight text-[var(--ca-ink)]/70">
               {bioData.photo0.captionEs}
@@ -325,7 +328,7 @@ const rippedClips = [
             <span aria-hidden="true" class="absolute -left-4 -top-2 z-10 h-5 w-16 -rotate-[38deg] bg-[var(--ca-cyan)]/70 shadow-[0_1px_3px_rgba(17,18,18,0.15)]"></span>
             <span aria-hidden="true" class="absolute -right-4 -top-2 z-10 h-5 w-16 rotate-[38deg] bg-[var(--ca-yellow-soft)]/70 shadow-[0_1px_3px_rgba(17,18,18,0.15)]"></span>
             <div class="aspect-[4/5] w-full overflow-hidden">
-              <img src={bioData.photo1.src} alt={bioData.photo1.captionEn} loading="lazy" class="h-full w-full object-cover" />
+              <img src={bioData.photo1.src} alt="Fantasmita de Archity con audífonos" loading="lazy" class="h-full w-full bg-[#e8f1ff] object-contain p-3" />
             </div>
             <figcaption
               class="ca-hand mt-1 text-center text-lg leading-tight text-[var(--ca-ink)]/70"
@@ -365,7 +368,7 @@ const rippedClips = [
               <span aria-hidden="true" class="absolute -left-4 -top-2 z-10 h-5 w-16 -rotate-[38deg] bg-[var(--ca-cyan)]/70 shadow-[0_1px_3px_rgba(17,18,18,0.15)]"></span>
               <span aria-hidden="true" class="absolute -right-4 -top-2 z-10 h-5 w-16 rotate-[38deg] bg-[var(--ca-yellow-soft)]/70 shadow-[0_1px_3px_rgba(17,18,18,0.15)]"></span>
               <div class="aspect-[4/5] w-full overflow-hidden">
-                <img src={bioData.photo0.src} alt="2026" loading="lazy" class="h-full w-full object-cover" />
+                <img src={bioData.photo0.src} alt="Fantasmita de Archity con capa" loading="lazy" class="h-full w-full bg-[#e8f1ff] object-contain p-3" />
               </div>
               <figcaption class="ca-hand mt-1 text-center text-lg leading-tight text-[var(--ca-ink)]/70">2026</figcaption>
             </figure>
@@ -374,7 +377,7 @@ const rippedClips = [
               <span aria-hidden="true" class="absolute -left-4 -top-2 z-10 h-5 w-16 -rotate-[38deg] bg-[var(--ca-cyan)]/70 shadow-[0_1px_3px_rgba(17,18,18,0.15)]"></span>
               <span aria-hidden="true" class="absolute -right-4 -top-2 z-10 h-5 w-16 rotate-[38deg] bg-[var(--ca-yellow-soft)]/70 shadow-[0_1px_3px_rgba(17,18,18,0.15)]"></span>
               <div class="aspect-[4/5] w-full overflow-hidden">
-                <img src={bioData.photo1.src} alt="my workspace" loading="lazy" class="h-full w-full object-cover" />
+                <img src={bioData.photo1.src} alt="Fantasmita de Archity con audífonos" loading="lazy" class="h-full w-full bg-[#e8f1ff] object-contain p-3" />
               </div>
               <figcaption
                 class="ca-hand mt-1 text-center text-lg leading-tight text-[var(--ca-ink)]/70"
@@ -565,34 +568,11 @@ const rippedClips = [
       </div>
     </section>
 
-    <!-- ==================== 4. TRUSTED BY ("confiado por": Inmobiliaria Flamingo & Peru Builds en PNG de alta nitidez) ==================== -->
-    <section id="clients" class="ca-grid scroll-mt-24 px-4 py-16 sm:py-24">
-      <div class="mx-auto max-w-6xl">
-        <p class="ca-hand text-center text-3xl text-[var(--ca-ink)] sm:text-4xl" data-es="confiado por" data-en="trusted by">
-          confiado por
-        </p>
+    <TrustedBy />
 
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-8 sm:gap-14">
-          {
-            trustedClients.map((client) => (
-              <div class={`relative flex h-24 sm:h-28 w-72 sm:w-88 items-center justify-center px-8 py-4 ${client.tilt} transition-transform duration-300 hover:scale-105`}>
-                <span
-                  aria-hidden="true"
-                  class="ca-tape-strip absolute inset-0"
-                  style={`background-color:${client.bg};clip-path:polygon(2% 10%, 40% 4%, 98% 8%, 96% 30%, 100% 50%, 96% 70%, 99% 92%, 60% 96%, 8% 93%, 4% 71%, 0% 50%, 4% 30%)`}
-                ></span>
-                <img
-                  src={client.logo}
-                  alt={client.name}
-                  loading="lazy"
-                  class="relative z-10 h-16 sm:h-20 w-full object-contain"
-                />
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </section>
+    <div class="px-4 pb-20 sm:px-8 lg:px-16">
+      <MascotGallery />
+    </div>
 
     <!-- ==================== 5. LET'S TALK + CONTACT BANNER ==================== -->
     <LetsTalkSection />

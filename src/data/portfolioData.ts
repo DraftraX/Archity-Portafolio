@@ -44,8 +44,8 @@ export const heroData = {
   pill1En: "Real Systems",
   pill2Es: "Arquitectura Cloud",
   pill2En: "Cloud Architecture",
-  media0: "/mascot/archity-mascot-avatar.jpg",
-  media1: "/mascot/archity-mascot-coder.jpg",
+  media0: "/mascot/arch-ghost.svg",
+  media1: "/mascot/coder-blue.svg",
 };
 
 export const bioData = {
@@ -65,12 +65,12 @@ export const bioData = {
   whatsupTextEn:
     "At Archity, we are a software engineering studio and SaaS incubator in Peru obsessed with making complicated systems feel simple, fast, and reliable. ✨ We obsess over operational edge cases everyone forgets and ship mission-critical platforms that genuinely elevate businesses. 🎨",
   photo0: {
-    src: "/mascot/archity-mascot-3d-systems.jpg",
+    src: "/mascot/cape.svg",
     captionEs: "2026",
     captionEn: "2026",
   },
   photo1: {
-    src: "/mascot/archity-mascot-avatar.jpg",
+    src: "/mascot/headphones.svg",
     captionEs: "nuestro estudio",
     captionEn: "our studio",
   },
@@ -334,7 +334,7 @@ export const trustedLogos = [
   {
     name: "Inmobiliaria Flamingo",
     sub: "Flamingo Residencial",
-    logo: "/logos/flamingo-trusted.png",
+    logo: "/logos/flamingo-logo.png",
     link: "/productos/proyect-flamingo",
   },
   {
@@ -348,6 +348,12 @@ export const trustedLogos = [
     sub: "MATEPCO · ROCAFER · SERVIPIPA",
     logo: "/logos/grupo-pineda-logo.svg",
     link: "/productos/grupo-pineda",
+  },
+  {
+    name: "Ikigai Condominio Campestre",
+    sub: "Ikigai",
+    logo: "/logos/ikigai-logo.png",
+    link: "",
   },
 ];
 
@@ -380,10 +386,18 @@ export const projectsData = featuredProjects.map((p) => ({
 export const contactData = {
   titleEs: "Hablemos",
   titleEn: "Let's talk",
+  sayHiEs: "¡di hola!",
+  sayHiEn: "say hello!",
+  bannerEs: "Contacto",
+  bannerEn: "Contact",
+  bannerTaglineEs: "¿tienes una idea?",
+  bannerTaglineEn: "have an idea?",
+  dropALineEs: "Escríbenos",
+  dropALineEn: "Drop us a line",
   descriptionEs: "¿Tienes un proyecto, un problema difícil o solo quieres saludar? Envíalo. Leemos cada mensaje.",
   descriptionEn: "Got a project, a hard problem, or just want to say hi? Send it over. We read every message.",
   commentAuthor: "Archity Studio",
-  commentAvatar: "/mascot/archity-mascot-avatar.jpg",
+  commentAvatar: "/favicon.svg",
   commentNoteEs: "Abiertos a trabajo por contrato, proyectos de software y alianzas tecnológicas.",
   commentNoteEn: "Open to contract work, software projects, and tech partnerships.",
   commentReactions: "1",
@@ -494,7 +508,7 @@ export const servicesData = [
 
 export const playgroundItems = [
   {
-    src: "/mascot/archity-mascot-avatar.jpg",
+    src: "/mascot/terminal.svg",
     captionEs: "2026",
     captionEn: "2026",
     color: "var(--ca-yellow)",
@@ -504,7 +518,7 @@ export const playgroundItems = [
     top: "20%",
   },
   {
-    src: "/mascot/archity-mascot-3d-systems.jpg",
+    src: "/mascot/orbit-ghost.svg",
     captionEs: "estudio",
     captionEn: "studio",
     color: "var(--ca-mint)",
