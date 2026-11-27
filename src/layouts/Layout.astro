@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import AssistantChat from "../components/AssistantChat.astro";
 
 interface Props {
   title?: string;
@@ -44,6 +45,7 @@ const {
       <div aria-hidden="true" class="ca-grain pointer-events-none fixed inset-0 z-[1] mix-blend-multiply"></div>
       <slot />
     </div>
+    <AssistantChat />
 
     <script>
       // Seguimiento global en tiempo real para el cuadro inversor de colores ([data-invert-zone]) y el círculo VER/SEE ([data-see-zone])

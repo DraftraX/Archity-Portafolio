@@ -1,0 +1,179 @@
+<div id="archity-chat" class="archity-chat">
+  <section id="archity-chat-panel" class="archity-chat-panel" role="dialog" aria-label="Asistente de Archity" aria-labelledby="archity-chat-title" hidden>
+    <header class="archity-chat-header">
+      <img src="/favicon.svg" alt="" width="44" height="44" />
+      <div>
+        <h2 id="archity-chat-title">Hola, soy Archity</h2>
+        <p>Tu asistente virtual</p>
+      </div>
+      <button id="archity-chat-close" type="button" aria-label="Cerrar chat">×</button>
+    </header>
+    <div id="archity-chat-messages" class="archity-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+      <p class="archity-chat-message assistant">¡Hola! Puedo contarte sobre AltoPlanta, Flamingo, el ERP de Grupo Pineda y los servicios de Archity. ¿En qué te ayudo?</p>
+    </div>
+    <div id="archity-chat-suggestions" class="archity-chat-suggestions" aria-label="Preguntas sugeridas">
+      <button type="button" data-question="¿Qué incluye AltoPlanta?">Conocer AltoPlanta</button>
+      <button type="button" data-question="¿Cómo puedo coordinar una visita?">Coordinar una visita</button>
+    </div>
+    <form id="archity-chat-form" class="archity-chat-form">
+      <label for="archity-chat-input" class="archity-chat-sr-only">Tu pregunta</label>
+      <textarea id="archity-chat-input" name="message" rows="1" maxlength="1200" placeholder="Escribe tu pregunta..." required></textarea>
+      <button id="archity-chat-send" type="submit" aria-label="Enviar pregunta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <p class="archity-chat-footer">Respuestas con Gemini · <a href="https://wa.me/51940771896" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp ↗</a></p>
+  </section>
+  <button id="archity-chat-toggle" class="archity-chat-toggle" type="button" aria-controls="archity-chat-panel" aria-expanded="false" aria-label="Abrir asistente de Archity">
+    <img src="/favicon.svg" alt="" width="36" height="36" />
+    <span class="archity-chat-label-desktop">¿Hablamos?</span>
+    <span class="archity-chat-label-mobile">Chat IA</span>
+  </button>
+</div>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>("#archity-chat-toggle");
+  const panel = document.querySelector<HTMLElement>("#archity-chat-panel");
+  const close = document.querySelector<HTMLButtonElement>("#archity-chat-close");
+  const form = document.querySelector<HTMLFormElement>("#archity-chat-form");
+  const input = document.querySelector<HTMLTextAreaElement>("#archity-chat-input");
+  const send = document.querySelector<HTMLButtonElement>("#archity-chat-send");
+  const messages = document.querySelector<HTMLElement>("#archity-chat-messages");
+  const suggestions = document.querySelector<HTMLElement>("#archity-chat-suggestions");
+  const history: { role: "user" | "model"; text: string }[] = [];
+  let pending = false;
+  let availabilityChecked = false;
+
+  async function checkAvailability() {
+    if (!input || !send || availabilityChecked) return;
+    input.disabled = true;
+    send.disabled = true;
+    try {
+      const response = await fetch("/api/chat", { headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error("unavailable");
+      const result = await response.json();
+      availabilityChecked = true;
+      if (result.available !== true) {
+        suggestions?.setAttribute("hidden", "");
+        input.placeholder = "Asistente en preparación";
+        addMessage("El asistente está en preparación. Mientras tanto, puedes escribirnos por WhatsApp.", "assistant");
+        return;
+      }
+      input.disabled = false;
+      send.disabled = false;
+      if (panel && !panel.hidden) input.focus();
+    } catch {
+      suggestions?.setAttribute("hidden", "");
+      input.placeholder = "Asistente no disponible";
+      addMessage("No pudimos conectar con el asistente. Puedes escribirnos por WhatsApp.", "assistant");
+    }
+  }
+
+  function setOpen(open: boolean) {
+    if (!panel || !toggle) return;
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) { input?.focus(); void checkAvailability(); }
+    else toggle.focus();
+  }
+
+  function addMessage(text: string, role: "assistant" | "user") {
+    if (!messages) return;
+    const item = document.createElement("p");
+    item.className = `archity-chat-message ${role}`;
+    item.textContent = text;
+    messages.append(item);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  toggle?.addEventListener("click", () => setOpen(panel?.hidden ?? true));
+  close?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && panel && !panel.hidden) setOpen(false);
+  });
+  suggestions?.querySelectorAll<HTMLButtonElement>("[data-question]").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!input || pending) return;
+      input.value = button.dataset.question || "";
+      form?.requestSubmit();
+    });
+  });
+  input?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      form?.requestSubmit();
+    }
+  });
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const text = input?.value.trim();
+    if (!text || !input || !send || pending) return;
+    pending = true;
+    send.disabled = true;
+    input.value = "";
+    suggestions?.setAttribute("hidden", "");
+    addMessage(text, "user");
+    const userMessage = { role: "user" as const, text };
+    const waiting = document.createElement("p");
+    waiting.className = "archity-chat-message assistant";
+    waiting.textContent = "Pensando...";
+    messages?.append(waiting);
+    if (messages) messages.scrollTop = messages.scrollHeight;
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: [...history.slice(-6), userMessage] }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || typeof result.message !== "string") {
+        throw new Error(typeof result.message === "string" ? result.message : "El asistente no está disponible ahora. Puedes escribirnos por WhatsApp.");
+      }
+      history.push(userMessage, { role: "model", text: result.message });
+      waiting.remove();
+      addMessage(result.message, "assistant");
+    } catch (error) {
+      waiting.remove();
+      addMessage(error instanceof Error ? error.message : "No pudimos conectar. Puedes escribirnos por WhatsApp.", "assistant");
+    } finally {
+      pending = false;
+      send.disabled = false;
+      input.focus();
+    }
+  });
+</script>
+
+<style is:global>
+  .archity-chat { position: fixed; right: 20px; bottom: 20px; z-index: 90; font-family: Inter, system-ui, sans-serif; }
+  .archity-chat [hidden] { display: none !important; }
+  .archity-chat button { cursor: pointer; }
+  .archity-chat-toggle { display: flex; align-items: center; gap: 10px; min-height: 56px; border: 2px solid #080f20; background: #080f20; padding: 8px 15px 8px 9px; color: white; box-shadow: 3px 3px 0 #086bfa; font-size: 13px; font-weight: 700; }
+  .archity-chat-toggle img, .archity-chat-header img { image-rendering: pixelated; flex: none; }
+  .archity-chat-label-mobile { display: none; }
+  .archity-chat-panel { position: absolute; right: 0; bottom: 72px; display: flex; flex-direction: column; width: min(380px, calc(100vw - 32px)); height: min(570px, calc(100svh - 112px)); min-height: 280px; overflow: hidden; border: 2px solid #080f20; background: #fff; box-shadow: 5px 5px 0 #086bfa; }
+  .archity-chat-header { display: flex; align-items: center; gap: 11px; padding: 15px; border-bottom: 1px solid #dce4f1; background: #f1f6ff; }
+  .archity-chat-header h2 { margin: 0; color: #080f20; font-size: 15px; font-weight: 800; line-height: 1.25; }
+  .archity-chat-header p { margin: 3px 0 0; color: #52627a; font-size: 12px; }
+  .archity-chat-header button { display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border: 0; background: transparent; color: #080f20; font-size: 28px; line-height: 1; }
+  .archity-chat-messages { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; overflow-y: auto; padding: 16px; }
+  .archity-chat-message { max-width: 90%; margin: 0; padding: 11px 13px; background: #edf3fd; color: #080f20; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .archity-chat-message.user { align-self: flex-end; background: #086bfa; color: white; }
+  .archity-chat-suggestions { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+  .archity-chat-suggestions button { min-height: 36px; border: 1px solid #b8c9e2; background: white; padding: 6px 9px; color: #174a96; font-size: 11px; font-weight: 700; }
+  .archity-chat-form { display: flex; align-items: flex-end; gap: 8px; border-top: 1px solid #dce4f1; padding: 12px 15px 4px; }
+  .archity-chat-form textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 100px; resize: vertical; border: 1px solid #b8c9e2; padding: 11px; color: #080f20; font: inherit; font-size: 13px; }
+  .archity-chat-form textarea:disabled { background: #f5f7fa; }
+  .archity-chat-form button { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; background: #086bfa; color: white; }
+  .archity-chat-form button:disabled { cursor: wait; opacity: .55; }
+  .archity-chat-form svg { width: 20px; height: 20px; }
+  .archity-chat-footer { margin: 0; padding: 7px 15px 13px; color: #66758b; font-size: 10px; }
+  .archity-chat-footer a { color: #0752c4; font-weight: 700; text-decoration: underline; }
+  .archity-chat :is(button, textarea, a):focus-visible { outline: 3px solid #086bfa; outline-offset: 2px; }
+  .archity-chat-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  @media (max-width: 480px) {
+    .archity-chat { right: 16px; bottom: 16px; }
+    .archity-chat-label-desktop { display: none; }
+    .archity-chat-label-mobile { display: inline; }
+  }
+</style>
