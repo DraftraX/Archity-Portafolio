@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import LetsTalkSection from "../components/LetsTalkSection.astro";
 import Footer from "../components/Footer.astro";
-import { projectsData } from "../data/portfolioData";
+import ProjectShowcase from "../components/ProjectShowcase.astro";
 ---
 
 <Layout title="Archity — Case Study">
@@ -23,66 +23,7 @@ import { projectsData } from "../data/portfolioData";
       </span>
     </div>
 
-    <div class="grid grid-cols-1 gap-x-10 gap-y-20 sm:grid-cols-2">
-      {
-        projectsData.map((p) => (
-          <div>
-            <a class="group block" href={p.link}>
-              <div class="flex">
-                <span class="ca-mono inline-flex items-center gap-3.5 bg-[var(--ca-chrome)] py-6 pl-9 pr-28 text-base font-bold uppercase tracking-[0.2em] text-[var(--ca-ink)] transition-colors duration-700 ease-in-out [clip-path:polygon(0_0,calc(100%-76px)_0,100%_100%,0_100%)] group-hover:bg-[var(--ca-ink)] group-hover:text-white">
-                  <span class="h-3.5 w-3.5 rounded-full bg-[var(--ca-ink)] transition-colors duration-700 ease-in-out group-hover:bg-white" />
-                  <span data-es={p.dateEs} data-en={p.dateEn}>{p.dateEs}</span>
-                </span>
-              </div>
-
-              <div class="bg-[var(--ca-chrome)] p-5 transition-colors duration-700 ease-in-out group-hover:bg-[var(--ca-ink)]">
-                <div data-see-zone class="ca-see-zone relative overflow-hidden rounded-lg">
-                  <div class="transition-transform duration-500 ease-out group-hover:scale-[1.05]">
-                    <div class="relative overflow-hidden aspect-[16/9] w-full flex items-center justify-center p-8 bg-white border border-[var(--ca-ink)]/10">
-                      <img
-                        src={p.logoUrl}
-                        alt={p.title}
-                        loading="lazy"
-                        class="max-h-24 max-w-[75%] object-contain pointer-events-none"
-                      />
-                    </div>
-                  </div>
-
-                  <!-- Lente circular con inversión de colores garantizada -->
-                  <span
-                    aria-hidden="true"
-                    data-see-lens
-                    class="ca-see-lens overflow-hidden"
-                    style="backdrop-filter: invert(1); -webkit-backdrop-filter: invert(1);"
-                  >
-                    <span
-                      class="ca-mono relative z-10 text-sm font-bold uppercase tracking-widest text-[var(--ca-ink)]"
-                      data-es="Ver"
-                      data-en="See"
-                    >
-                      Ver
-                    </span>
-                  </span>
-                </div>
-              </div>
-
-              <div class="pt-7 text-center">
-                <h2 class="text-3xl font-semibold tracking-tight text-[var(--ca-ink)] sm:text-4xl">
-                  {p.title}
-                </h2>
-                <p
-                  class="mx-auto mt-3 max-w-md text-base leading-relaxed text-[var(--ca-ink)]/70"
-                  data-es={p.taglineEs}
-                  data-en={p.taglineEn}
-                >
-                  {p.taglineEs}
-                </p>
-              </div>
-            </a>
-          </div>
-        ))
-      }
-    </div>
+    <ProjectShowcase />
   </main>
 
   <LetsTalkSection />

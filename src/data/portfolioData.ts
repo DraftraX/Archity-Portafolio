@@ -191,12 +191,7 @@ export const bioData = {
   ],
 };
 
-// LOS 5 PROYECTOS ESPECÍFICOS SOLICITADOS CON SUS LOGOS OFICIALES:
-// 1. AltoPlanta
-// 2. Vinkula
-// 3. Sencillo
-// 4. Proyecto Flamingo (EN CARPETA ROSA)
-// 5. Grupo Pineda (EN CARPETA AMARILLA CON LETRAS NEGRAS AL REVÉS)
+// Tres proyectos principales; Vinkula y Sencillo forman parte de AltoPlanta.
 export const featuredProjects: ProjectItem[] = [
   {
     id: "altoplanta",
@@ -205,8 +200,8 @@ export const featuredProjects: ProjectItem[] = [
     dateEs: "Mar 19, 2026",
     dateEn: "Mar 19, 2026",
     title: "AltoPlanta",
-    taglineEs: "Cartografía interactiva GIS, digitalización CAD .DXF y recorridos virtuales 360° para inmobiliarias.",
-    taglineEn: "Interactive GIS cartography, CAD .DXF digitization, and 360° virtual tours for real estate.",
+    taglineEs: "El ecosistema inmobiliario que conecta mapas, ventas y cuotas en una sola experiencia.",
+    taglineEn: "The real estate ecosystem connecting maps, sales and payments in one experience.",
     descriptionEs:
       "Plataforma SaaS PropTech de ventas inmobiliarias con planos georreferenciados sobre Google Maps JS API, portales White-Label y sincronización de lotes.",
     descriptionEn:
@@ -224,59 +219,9 @@ export const featuredProjects: ProjectItem[] = [
     ],
   },
   {
-    id: "vinkula",
-    slug: "vinkula",
-    number: "Proyecto 02",
-    dateEs: "Mar 2, 2026",
-    dateEn: "Mar 2, 2026",
-    title: "Vinkula CRM",
-    taglineEs: "Suite CRM inmobiliaria con embudo reactivo, bandeja de WhatsApp Cloud API y agentes IA 24/7.",
-    taglineEn: "Real estate CRM suite with reactive Kanban funnel, WhatsApp Cloud API inbox, and 24/7 AI agents.",
-    descriptionEs:
-      "CRM multi-tenant inspirado en Twenty CRM con vista Spreadsheet reactiva, cotizaciones en PDF en 1 clic y bot calificador con Google Gemini.",
-    descriptionEn:
-      "Multi-tenant CRM with reactive spreadsheet view, 1-click PDF quotations, and automated lead qualification with Google Gemini.",
-    category1: "CRM Inmobiliario",
-    category2: "WhatsApp AI",
-    folderColor: "var(--ca-mint)",
-    logoUrl: "/logos/vinkula-logo.svg",
-    accentColor: "#16b06a",
-    demoUrl: "/productos/vinkula",
-    stats: [
-      { label: "Tiempo de Respuesta", value: "0.8s" },
-      { label: "Leads Gestionados", value: "+18,500" },
-      { label: "Disponibilidad Bot", value: "99.98%" },
-    ],
-  },
-  {
-    id: "sencillo",
-    slug: "sencillo",
-    number: "Proyecto 03",
-    dateEs: "Feb 14, 2026",
-    dateEn: "Feb 14, 2026",
-    title: "Sencillo",
-    taglineEs: "Core FinTech de cobranzas, amortización francesa / 0% TEA, letras y conciliación bancaria.",
-    taglineEn: "FinTech amortization engine, French/0% APR schedules, promissory notes, and automated reconciliation.",
-    descriptionEs:
-      "Motor financiero con cálculo diario de mora compensatoria, emisión de recibos y conciliación automática vía Webhooks de Mercado Pago.",
-    descriptionEn:
-      "Financial engine with daily penalty interest calculation, receipt generation, and automated reconciliation via Mercado Pago Webhooks.",
-    category1: "FinTech",
-    category2: "Amortización & SUNAT",
-    folderColor: "var(--ca-yellow-soft)",
-    logoUrl: "/logos/sencillo-logo.svg",
-    accentColor: "#f7c948",
-    demoUrl: "/productos/sencillo",
-    stats: [
-      { label: "Letras Cobradas", value: "+S/ 4.8M" },
-      { label: "Conciliación Webhooks", value: "Tiempo Real" },
-      { label: "Kardex Auditable", value: "100%" },
-    ],
-  },
-  {
     id: "proyect-flamingo",
     slug: "proyect-flamingo",
-    number: "Proyecto 04",
+    number: "Proyecto 02",
     dateEs: "Ene 20, 2026",
     dateEn: "Jan 20, 2026",
     title: "Proyecto Flamingo",
@@ -303,10 +248,10 @@ export const featuredProjects: ProjectItem[] = [
   {
     id: "grupo-pineda",
     slug: "grupo-pineda",
-    number: "Proyecto 05",
+    number: "Proyecto 03",
     dateEs: "Ene 2, 2026",
     dateEn: "Jan 2, 2026",
-    title: "Grupo Pineda",
+    title: "ERP Grupo Pineda",
     taglineEs: "ERP multi-empresa para plantas de concreto premezclado, canteras chancadoras y flota pesada.",
     taglineEn: "Multi-company industrial ERP for ready-mix concrete plants, aggregate quarries, and heavy fleet.",
     descriptionEs:
@@ -341,7 +286,7 @@ export const trustedLogos = [
     name: "Peru Builds",
     sub: "JFS Inversiones Inmobiliarias SAC",
     logo: "/logos/peru-builds-logo.png",
-    link: "/case-studies",
+    link: "",
   },
   {
     name: "Consorcio Grupo Pineda",
@@ -354,6 +299,12 @@ export const trustedLogos = [
     sub: "Ikigai",
     logo: "/logos/ikigai-logo.png",
     link: "",
+  },
+  {
+    name: "AltoPlanta",
+    sub: "Ecosistema inmobiliario",
+    logo: "/logos/altoplanta-logo.webp",
+    link: "/productos/altoplanta",
   },
 ];
 
@@ -492,16 +443,16 @@ export const servicesData = [
     color: "var(--ca-green)",
   },
   {
-    id: "healthtech-clinica",
-    titleEs: "HealthTech & Sistemas Clínicos",
-    titleEn: "HealthTech & Clinical Suites",
-    category: "Salud & Trazabilidad",
+    id: "plataformas-medida",
+    titleEs: "Plataformas a Medida",
+    titleEn: "Custom Platforms",
+    category: "Operaciones & Trazabilidad",
     descEs:
-      "Plataformas para bancos de sangre y centros médicos con trazabilidad completa de unidades de hemoterapia, donantes voluntarios, medicina transfusional y campañas hospitalarias.",
+      "Diseñamos plataformas para centralizar procesos, información y equipos en una experiencia adaptada a cada operación.",
     descEn:
-      "Platforms for blood banks and medical centers with end-to-end traceability of hemotherapy units, volunteer donors, transfusion medicine, and hospital drives.",
-    img: "/services/service-healthtech.jpg",
-    tags: ["Trazabilidad Clínica", "Aféresis", "PostgreSQL", "Cifrado SSL"],
+      "We design platforms that bring workflows, information and teams together around each operation.",
+    img: "/services/service-saas-cloud.jpg",
+    tags: ["Procesos", "Trazabilidad", "PostgreSQL", "Cloud"],
     color: "var(--ca-cyan)",
   },
 ];

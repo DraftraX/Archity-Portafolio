@@ -1,0 +1,91 @@
+---
+import { projectsData } from "../data/portfolioData";
+
+const visuals: Record<string, { image: string; alt: string; labelEs: string; labelEn: string; features: { es: string; en: string }[] }> = {
+  altoplanta: {
+    image: "/projects/altoplanta.webp",
+    alt: "Imagen principal de AltoPlanta",
+    labelEs: "Ecosistema inmobiliario",
+    labelEn: "Real estate ecosystem",
+    features: [
+      { es: "Planos CAD y mapas interactivos", en: "CAD plans and interactive maps" },
+      { es: "Recorridos virtuales 360°", en: "360° virtual tours" },
+      { es: "Ventas y cuotas conectadas", en: "Connected sales and payments" },
+    ],
+  },
+  "proyect-flamingo": {
+    image: "/projects/flamingo-residencial.webp",
+    alt: "Visualización del proyecto Flamingo Residencial",
+    labelEs: "Experiencia inmobiliaria",
+    labelEn: "Real estate experience",
+    features: [
+      { es: "Recorrido aéreo y showroom", en: "Aerial tour and showroom" },
+      { es: "Plano interactivo de lotes", en: "Interactive lot masterplan" },
+      { es: "Modelos de vivienda y tours 360°", en: "Home models and 360° tours" },
+    ],
+  },
+  "grupo-pineda": {
+    image: "/services/service-erp-industrial.jpg",
+    alt: "Ilustración de operaciones industriales conectadas",
+    labelEs: "Ingeniería para operaciones",
+    labelEn: "Engineering for operations",
+    features: [
+      { es: "Gestión multiempresa", en: "Multi-company management" },
+      { es: "Plantas de concreto y cantera", en: "Concrete plants and quarry" },
+      { es: "Control de flota y procesos", en: "Fleet and workflow management" },
+    ],
+  },
+};
+---
+
+<div class="mx-auto grid max-w-6xl gap-8 sm:gap-12">
+  {projectsData.map((project) => {
+    const visual = visuals[project.id];
+    return (
+      <article class="overflow-hidden border-2 border-[var(--ca-ink)] bg-white shadow-[5px_6px_0_var(--ca-ink)]" data-project={project.id}>
+        <div class="grid lg:grid-cols-[1.05fr_1fr]">
+          <div class="relative min-h-64 overflow-hidden bg-[#e8f1ff] sm:min-h-80 lg:min-h-full">
+            <img src={visual.image} alt={visual.alt} loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+            <span class="ca-mono absolute left-4 top-4 bg-[var(--ca-ink)] px-3 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white">{project.number}</span>
+            <span class="absolute bottom-4 left-4 flex h-20 w-32 items-center justify-center bg-white p-3 shadow-[3px_3px_0_var(--ca-ink)] sm:h-24 sm:w-40">
+              <img src={project.logoUrl} alt={`Logo de ${project.title}`} loading="lazy" class="h-full w-full object-contain" />
+            </span>
+          </div>
+
+          <div class="flex flex-col p-6 sm:p-9 lg:p-10">
+            <p class="ca-mono text-xs font-bold uppercase tracking-[0.18em] text-[var(--ca-blue)]" data-es={visual.labelEs} data-en={visual.labelEn}>{visual.labelEs}</p>
+            <h3 class="mt-3 text-3xl font-bold tracking-tight text-[var(--ca-ink)] sm:text-4xl">{project.title}</h3>
+            <p class="mt-4 text-base leading-relaxed text-[var(--ca-ink)]/75" data-es={project.taglineEs} data-en={project.taglineEn}>{project.taglineEs}</p>
+            <ul class="mt-5 grid gap-2 border-t border-[var(--ca-ink)]/10 pt-5">
+              {visual.features.map((feature) => (
+                <li class="flex items-start gap-2 text-sm font-medium text-[var(--ca-ink)]/85">
+                  <span aria-hidden="true" class="mt-1.5 h-2 w-2 shrink-0 bg-[var(--ca-blue)]"></span>
+                  <span data-es={feature.es} data-en={feature.en}>{feature.es}</span>
+                </li>
+              ))}
+            </ul>
+
+            {project.id === "altoplanta" && (
+              <div class="mt-6 border-t border-[var(--ca-ink)]/10 pt-5">
+                <p class="ca-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--ca-ink)]/65" data-es="Dentro de AltoPlanta" data-en="Inside AltoPlanta">Dentro de AltoPlanta</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a href="/productos/vinkula" class="inline-flex min-h-11 items-center gap-2 border border-[var(--ca-ink)]/20 bg-[#f7faff] px-3 py-2 text-sm font-semibold transition-colors hover:border-[var(--ca-blue)]">
+                    <img src="/logos/vinkula-mark.svg" alt="" class="h-6 w-6 object-contain" /> Vinkula CRM
+                  </a>
+                  <a href="/productos/sencillo" class="inline-flex min-h-11 items-center gap-2 border border-[var(--ca-ink)]/20 bg-[#f7faff] px-3 py-2 text-sm font-semibold transition-colors hover:border-[var(--ca-blue)]">
+                    <img src="/logos/sencillo-mark.svg" alt="" class="h-6 w-6 object-contain" /> Sencillo Cuotas
+                  </a>
+                </div>
+              </div>
+            )}
+
+            <a href={project.link} class="ca-mono mt-7 inline-flex min-h-11 items-center gap-2 self-start border-b-2 border-[var(--ca-blue)] py-2 text-xs font-bold uppercase tracking-[0.16em] text-[var(--ca-ink)] transition-colors hover:text-[var(--ca-blue)]">
+              <span data-es="Conocer proyecto" data-en="Explore project">Conocer proyecto</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    );
+  })}
+</div>

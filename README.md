@@ -83,13 +83,10 @@ Nuestra metodología combina **arquitectura de sistemas resiliente**, **automati
 ### `$ ls --ecosystem-platforms`
 
 * **AltoPlanta (`PropTech · GIS & 360°`)** — Ecosistema SaaS inmobiliario con cartografía interactiva, digitalización de planos CAD, recorridos virtuales 360°, portales White-Label, pasarela Mercado Pago Marketplace y app móvil GPS.
-* **Vinkula CRM (`AI CRM · Omnicanal`)** — Suite CRM multi-tenant con vista tipo hoja de cálculo reactiva, embudo Kanban, bandeja compartida de WhatsApp Cloud API y agentes de atención 24/7 impulsados por Google Gemini.
-* **Sencillo (`FinTech · Core Financiero`)** — Plataforma de contratos, letras, cronogramas de amortización (Francés / 0% TEA), cálculo automatizado de mora, conciliación vía Webhooks y Kardex digital auditable.
+  * **Vinkula CRM** — Gestión de prospectos y oportunidades comerciales.
+  * **Sencillo Cuotas** — Contratos, cronogramas y cobranzas.
 * **ERP Grupo Pineda (`Industrial · Multi-Empresa`)** — Sistema centralizado de operaciones para plantas automatizadas de concreto premezclado (**MATEPCO**), cantera chancadora (**ROCAFER**), flota pesada (**SERVIPIPA**) y distribución (**PRINCOR**).
 * **Showroom 360° Inmobiliaria Flamingo (`3D · Aero-Visor`)** — Visor aéreo interactivo con transiciones multicapa de dron, lotización vectorial de 133 lotes, modo Día/Noche y calibración asistida por visión artificial.
-* **Archity Billing Service (`GovTech · SUNAT UBL 2.1`)** — Motor multi-tenant de facturación electrónica (Facturas, Boletas, Notas de Crédito/Débito, Resúmenes Diarios y Bajas) con firma criptográfica `RSA-SHA256`, conexión SOAP y emisión de PDF QR.
-* **Centro Hemodador Regional de Loreto (`HealthTech · Banco de Sangre Tipo II`)** — Plataforma clínica e institucional para el flujo integral de hemoterapia, medicina transfusional, aféresis, inmunohematología y campañas de donación.
-* **RestoManager 3D · RESTORY (`Hospitality · WebGL POS`)** — Sistema operativo gastronómico con diseñador interactivo de salón en 3D, rutas de evacuación animadas, carta digital en video HD y control atómico de inventario por receta.
 
 ---
 
@@ -98,10 +95,12 @@ Nuestra metodología combina **arquitectura de sistemas resiliente**, **automati
 * **Inmobiliaria Flamingo** — *Proyecto Residencial Flamingo*
 * **Peru Builds** — *JFS Inversiones Inmobiliarias S.A.C.*
 * **Consorcio Grupo Pineda** — *MATEPCO · ROCAFER · SERVIPIPA · PRINCOR*
-* **Centro Hemodador Regional de Loreto** — *Banco de Sangre Regional Tipo II*
 * **Ikigai Condominio Campestre**
+* **AltoPlanta**
 
 Las 15 variantes pixeladas del fantasmita de Archity están en `public/mascot/`. Para regenerarlas, ejecuta `node scripts/generate-mascots.mjs`.
+
+El asistente web usa una función de Cloudflare Pages y requiere el secreto de producción `GEMINI_API_KEY`. La configuración y la propuesta de integración con WhatsApp están en [docs/asistente-ia.md](docs/asistente-ia.md).
 
 ---
 
