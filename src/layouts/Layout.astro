@@ -49,7 +49,7 @@ const organization = {
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#d5d1ca" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Archity" />
     <meta property="og:locale" content="es_PE" />
@@ -62,10 +62,23 @@ const organization = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
   </head>
-  <body class="flex min-h-screen flex-col">
-    <Header />
-    <main id="contenido" class="flex-1"><slot /></main>
-    <Footer withCta={withCta} />
+  <body>
+    <div class="sheet">
+      <Header />
+      <main id="contenido"><slot /></main>
+      <Footer withCta={withCta} />
+    </div>
     <AssistantChat />
   </body>
 </html>
+
+<script>
+  // Pausa las animaciones de los bloques que no están en pantalla.
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.target.classList.toggle("is-paused", !entry.isIntersecting)),
+      { rootMargin: "80px" },
+    );
+    document.querySelectorAll("[data-anim]").forEach((el) => observer.observe(el));
+  }
+</script>

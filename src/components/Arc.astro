@@ -1,0 +1,61 @@
+---
+import { toolIcons } from "../data/icons";
+
+// El anillo de la portada: cuatro fichas recorren el arco dejando una estela que sigue la curva.
+const whatsapp = toolIcons.find((i) => i.slug === "whatsapp")!.d;
+const tokens = [
+  { a: 318, delay: -5.06, fill: true, d: whatsapp },
+  { a: 266, delay: -10.56, fill: false, d: "M3.5 6.5h17v11h-17zM4 7l8 6 8-6" },
+  { a: 216, delay: -16.06, fill: false, d: "M7.5 18h9.3a3.7 3.7 0 0 0 .4-7.4A5.4 5.4 0 0 0 6.8 9.4 4.3 4.3 0 0 0 7.5 18z" },
+  { a: 368, delay: -21.56, fill: false, d: "M12 3.5l1.9 6.6 6.6 1.9-6.6 1.9L12 20.500l-1.9-6.6L3.500 12l6.600-1.9z" },
+];
+---
+
+<div class="arc" aria-hidden="true">
+  <div class="center">
+    <div class="ring"></div>
+    {tokens.map((token) => (
+      <div class="orbit" style={`--a:${token.a}deg;--delay:${token.delay}s`}>
+        <span class="trail"></span>
+        <span class="token">
+          <svg viewBox="0 0 24 24" fill={token.fill ? "currentColor" : "none"} stroke={token.fill ? "none" : "currentColor"} stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={token.d} /></svg>
+        </span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .arc { --r: 58vw; --band: calc(var(--r) * 0.27); --token: calc(var(--band) * 0.76); --d: calc(var(--r) * 2 + var(--band)); position: absolute; inset: 0; pointer-events: none; }
+  .center { position: absolute; left: 70%; top: calc(var(--r) * 1.135); width: 0; height: 0; }
+  .ring, .orbit { position: absolute; left: calc(var(--d) / -2); top: calc(var(--d) / -2); width: var(--d); height: var(--d); border-radius: 50%; }
+  .ring {
+    background: linear-gradient(62deg, #ebe7e1 8%, #ddd8d0 30%, #c6beb3 52%, #d9d3cb 80%);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(var(--r) - var(--band) / 2 - 1px), #000 calc(var(--r) - var(--band) / 2));
+    mask: radial-gradient(closest-side, transparent calc(var(--r) - var(--band) / 2 - 1px), #000 calc(var(--r) - var(--band) / 2));
+  }
+  .orbit { transform: rotate(var(--a)); animation: orbit 22s linear var(--delay) infinite; }
+  .trail {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 90deg, rgb(40 47 68 / 0.95) 0deg, rgb(49 56 84 / 0.6) 10deg, rgb(49 56 84 / 0.22) 21deg, transparent 34deg, transparent);
+    -webkit-mask: radial-gradient(closest-side, transparent calc(var(--r) - var(--token) * 0.56), #000 calc(var(--r) - var(--token) * 0.22), #000 calc(var(--r) + var(--token) * 0.22), transparent calc(var(--r) + var(--token) * 0.56));
+    mask: radial-gradient(closest-side, transparent calc(var(--r) - var(--token) * 0.56), #000 calc(var(--r) - var(--token) * 0.22), #000 calc(var(--r) + var(--token) * 0.22), transparent calc(var(--r) + var(--token) * 0.56));
+  }
+  .token {
+    position: absolute; left: calc(var(--d) - var(--band) / 2); top: 50%; display: grid; place-items: center;
+    width: var(--token); height: var(--token); border-radius: 50%; color: #fff;
+    background: linear-gradient(135deg, #46537c, var(--color-navy) 68%); box-shadow: 0 18px 30px -14px rgb(21 26 41 / 0.6);
+    transform: translate(-50%, -50%) rotate(calc(-1 * var(--a))); animation: upright 22s linear var(--delay) infinite;
+  }
+  .token svg { width: 46%; height: 46%; }
+
+  /* El giro va en sentido antihorario: la estela queda detrás. */
+  @keyframes orbit { 0% { transform: rotate(368deg); opacity: 0; } 6% { opacity: 1; } 93% { opacity: 1; } 100% { transform: rotate(158deg); opacity: 0; } }
+  @keyframes upright { from { transform: translate(-50%, -50%) rotate(-368deg); } to { transform: translate(-50%, -50%) rotate(-158deg); } }
+
+  @media (min-width: 40rem) { .arc { --r: min(46vw, 24rem); } .center { left: 68%; } }
+  @media (min-width: 64rem) {
+    .arc { --r: clamp(21rem, 39vw - 0.5rem, 35rem); }
+    .center { left: 89%; top: calc(100% - 0.5rem); }
+  }
+</style>

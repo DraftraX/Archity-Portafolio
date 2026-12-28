@@ -1,0 +1,125 @@
+---
+import T from "./T.astro";
+import { flowSteps, sources } from "../data/site";
+
+const stepsFor = (id: string) => flowSteps.filter((s) => s.sources.includes(id as never)).map((s) => s.id).join(" ");
+// Cada fuente baja a un punto común sobre el nodo central.
+const xs = [50, 150, 250, 350, 450];
+const route = (x: number) => {
+  if (x === 250) return "M250 0V140";
+  const side = x < 250 ? 1 : -1;
+  return `M${x} 0V56Q${x} 76 ${x + 20 * side} 76H${250 - 20 * side}Q250 76 250 96V140`;
+};
+---
+
+<section id="conexion" class="connect wrap" data-anim>
+  <div class="intro">
+    <T as="p" class="tag tag-dark" v={{ es: "Todo en un mismo flujo", en: "Everything in one flow" }} />
+    <h2 class="display-2 mt-5">
+      <T v={{ es: "Así se conecta", en: "This is how" }} />
+      <T class="soft" v={{ es: "lo que usas cada día.", en: "your daily tools connect." }} />
+    </h2>
+    <div class="steps">
+      {flowSteps.map((step, i) => (
+        <details name="conexion" id={`paso-${step.id}`} open={i === 0}>
+          <summary><T v={step.title} /><span class="mark" aria-hidden="true"></span></summary>
+          <T as="p" v={step.text} />
+        </details>
+      ))}
+    </div>
+  </div>
+
+  <div class="diagram">
+    <ul class="sources" aria-label="Fuentes de información">
+      {sources.map((source) => (
+        <li data-steps={stepsFor(source.id)}><T v={source.label} /></li>
+      ))}
+    </ul>
+    <svg class="wires" viewBox="0 0 500 140" fill="none" aria-hidden="true">
+      {sources.map((source, i) => (
+        <g data-steps={stepsFor(source.id)}>
+          <path class="wire" d={route(xs[i])} />
+          <path class="pulse" d={route(xs[i])} pathLength="100" style={`--i:${i}`} />
+        </g>
+      ))}
+    </svg>
+    <div class="node">
+      <span class="halo" aria-hidden="true"></span>
+      <img src="/brand-symbol-white.svg" alt="Tu sistema" width="34" height="35" />
+    </div>
+    <svg class="drop" viewBox="0 0 20 56" fill="none" aria-hidden="true">
+      <path class="wire" d="M10 0V56" />
+      <path class="pulse" d="M10 0V56" pathLength="100" />
+    </svg>
+    <div class="results">
+      {flowSteps.map((step) => (
+        <div class="result" data-result={step.id}>
+          <p class="result-head"><T class="result-title" v={step.result.title} /><T class="example" v={{ es: "Ejemplo", en: "Example" }} /></p>
+          <ul>
+            {step.result.rows.map((row, i) => (
+              <li style={`--i:${i}`}><T class="row-label" v={row.label} /><T class="state" v={row.state} /></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .connect { display: grid; gap: 3rem; padding-block: 3.5rem 5rem; border-top: 1px solid rgb(255 255 255 / 0.1); }
+  .tag-dark { background: rgb(223 86 48 / 0.2); color: #ffb8a1; }
+  .soft { color: var(--color-on-dark); }
+  .steps { margin-top: 2rem; }
+  details { border-top: 1px solid rgb(255 255 255 / 0.16); }
+  details:last-child { border-bottom: 1px solid rgb(255 255 255 / 0.16); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; cursor: pointer; list-style: none; font-size: 1.125rem; font-weight: 600; color: var(--color-on-dark); }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary, summary:hover { color: #fff; }
+  .mark { flex: none; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: rgb(255 255 255 / 0.25); transition: transform 0.3s, background-color 0.3s; }
+  details[open] .mark { background: var(--color-accent); transform: scale(1.5); }
+  details p { max-width: 30rem; padding-bottom: 1.25rem; color: var(--color-on-dark); }
+
+  .diagram { display: flex; flex-direction: column; align-items: center; align-self: center; width: 100%; max-width: 36rem; justify-self: center; }
+  .sources { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; margin: 0; padding: 0; list-style: none; }
+  .sources li { justify-self: center; display: flex; align-items: center; justify-content: center; width: 94%; min-height: 2.5rem; letter-spacing: -0.02em; border-radius: 0.5rem; border: 1px solid rgb(255 255 255 / 0.18); color: var(--color-on-dark); font-size: clamp(0.625rem, 2.7vw, 0.875rem); font-weight: 600; transition: transform 0.4s; }
+  .wires { display: block; width: 100%; height: auto; }
+  .wire { stroke: rgb(255 255 255 / 0.18); stroke-width: 1.5; }
+  .pulse { stroke: var(--color-accent); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 14 200; stroke-dashoffset: -62; animation: pulse 2.6s calc(var(--i, 0) * 0.24s) linear infinite; }
+  .wires .pulse { opacity: 0; }
+  @keyframes pulse { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -110; } }
+  .node { position: relative; display: grid; place-items: center; width: 5rem; height: 5rem; margin-top: -0.25rem; border-radius: 50%; background: linear-gradient(135deg, #56648f, #2b3250 72%); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25), 0 20px 40px -16px #000; }
+  .node img { position: relative; }
+  .halo { position: absolute; inset: -0.625rem; border-radius: 50%; border: 1px solid rgb(223 86 48 / 0.7); animation: halo 2.6s ease-out infinite; opacity: 0.5; }
+  @keyframes halo { from { transform: scale(0.85); opacity: 0.9; } to { transform: scale(1.35); opacity: 0; } }
+  .drop { width: 1.25rem; height: 3.5rem; }
+
+  .results { display: grid; width: min(100%, 27rem); }
+  .result { grid-area: 1 / 1; border-radius: 1rem; background: #fff; color: var(--color-ink); padding: 1.125rem 1.25rem 0.5rem; box-shadow: 0 30px 60px -30px #000; opacity: 0; visibility: hidden; transform: translateY(0.75rem); transition: opacity 0.4s, transform 0.4s, visibility 0.4s; }
+  .result-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.75rem; }
+  .result-title { font-weight: 700; }
+  .example { font-size: 0.75rem; font-weight: 600; color: var(--color-gray); }
+  .result ul { margin: 0; padding: 0; list-style: none; }
+  .result li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.875rem; border-top: 1px solid var(--color-line); font-size: 0.9375rem; }
+  .state { flex: none; border-radius: 0.3rem; background: var(--color-tint); color: var(--color-accent-ink); padding: 0.2rem 0.55rem; font-size: 0.75rem; font-weight: 700; }
+
+  /* El paso abierto decide qué fuentes se encienden y qué resultado se ve. Sin JavaScript. */
+  .connect:has(#paso-reunir[open]) [data-steps~="reunir"],
+  .connect:has(#paso-responder[open]) [data-steps~="responder"],
+  .connect:has(#paso-registrar[open]) [data-steps~="registrar"],
+  .connect:has(#paso-ver[open]) [data-steps~="ver"],
+  .connect:not(:has(details[open])) [data-steps~="reunir"] { --on: 1; }
+  .connect:has(#paso-reunir[open]) li[data-steps~="reunir"],
+  .connect:has(#paso-responder[open]) li[data-steps~="responder"],
+  .connect:has(#paso-registrar[open]) li[data-steps~="registrar"],
+  .connect:has(#paso-ver[open]) li[data-steps~="ver"],
+  .connect:not(:has(details[open])) li[data-steps~="reunir"] { background: #fff; border-color: #fff; color: var(--color-navy); transform: translateY(-3px); }
+  .wires g .pulse { opacity: var(--on, 0); }
+  .connect:has(#paso-reunir[open]) [data-result="reunir"],
+  .connect:has(#paso-responder[open]) [data-result="responder"],
+  .connect:has(#paso-registrar[open]) [data-result="registrar"],
+  .connect:has(#paso-ver[open]) [data-result="ver"],
+  .connect:not(:has(details[open])) [data-result="reunir"] { opacity: 1; visibility: visible; transform: none; }
+
+  @media (min-width: 64rem) { .connect { grid-template-columns: 5fr 6fr; gap: 4rem; padding-block: 5rem 6rem; } .intro { align-self: start; } }
+</style>

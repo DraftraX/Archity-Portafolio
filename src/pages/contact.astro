@@ -1,68 +1,33 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PageIntro from "../components/PageIntro.astro";
+import ContactForm from "../components/ContactForm.astro";
 import T from "../components/T.astro";
-import { contact, cta } from "../data/site";
+import { contact } from "../data/site";
 ---
 
 <Layout title="Contacto | Archity" description="Escribe a Archity por WhatsApp al +51 940 771 896 o a contacto@archity.pe." withCta={false}>
-  <PageIntro title={cta} lead={{ es: "Cuéntanos cómo trabajas hoy y qué te está quitando tiempo.", en: "Tell us how you work today and what is taking up your time." }} />
-  <div class="wrap grid gap-14 pb-24 lg:grid-cols-12">
-    <form id="contact-form" class="flex flex-col gap-6 lg:col-span-7">
-      <label class="flex flex-col gap-2 font-semibold">
-        <T v={{ es: "Tu nombre", en: "Your name" }} />
-        <input class="field" type="text" name="name" autocomplete="name" required maxlength="80" />
-      </label>
-      <label class="flex flex-col gap-2 font-semibold">
-        <T v={{ es: "Tu empresa (opcional)", en: "Your company (optional)" }} />
-        <input class="field" type="text" name="company" autocomplete="organization" maxlength="80" />
-      </label>
-      <label class="flex flex-col gap-2 font-semibold">
-        <T v={{ es: "Qué necesitas", en: "What you need" }} />
-        <textarea class="field" name="message" rows="5" required maxlength="800"></textarea>
-      </label>
-      <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-8">
-        <button class="btn" type="submit" value="whatsapp"><T v={{ es: "Enviar por WhatsApp", en: "Send via WhatsApp" }} /></button>
-        <button class="text-link cursor-pointer" type="submit" value="email"><T v={{ es: "Enviar por correo", en: "Send by email" }} /></button>
-      </div>
-      <T as="p" class="text-sm text-gray" v={{ es: "Se abre WhatsApp o tu programa de correo con el mensaje listo. Esta página no guarda lo que escribes.", en: "WhatsApp or your email app opens with the message ready. This page does not store what you type." }} />
-    </form>
-    <dl class="self-start border-t border-black lg:col-span-4 lg:col-start-9">
-      <div class="border-b border-line py-4">
-        <dt class="text-sm font-bold">WhatsApp</dt>
+  <PageIntro
+    tag={{ es: "Contacto", en: "Contact" }}
+    title={{ es: "Cuéntanos tu proyecto.", en: "Tell us about your project." }}
+    soft={{ es: "Lo leemos contigo.", en: "We go through it with you." }}
+    lead={{ es: "Cuéntanos cómo trabajas hoy y qué te está quitando tiempo.", en: "Tell us how you work today and what is taking up your time." }}
+  />
+  <div class="wrap grid gap-8 pb-20 lg:grid-cols-12">
+    <div class="lg:col-span-7"><ContactForm /></div>
+    <dl class="on-navy self-start rounded-3xl bg-navy p-7 text-white lg:col-span-5">
+      <div class="border-b border-white/15 pb-4">
+        <dt class="text-sm text-on-dark">WhatsApp</dt>
         <dd><a class="text-link" href={contact.whatsapp} target="_blank" rel="noopener noreferrer">{contact.phone}</a></dd>
       </div>
-      <div class="border-b border-line py-4">
-        <T as="dt" class="text-sm font-bold" v={{ es: "Correo", en: "Email" }} />
+      <div class="border-b border-white/15 py-4">
+        <T as="dt" class="text-sm text-on-dark" v={{ es: "Correo", en: "Email" }} />
         <dd><a class="text-link" href={`mailto:${contact.email}`}>{contact.email}</a></dd>
       </div>
-      <div class="border-b border-line py-4">
-        <T as="dt" class="text-sm font-bold" v={{ es: "Dónde estamos", en: "Where we are" }} />
-        <dd class="mt-2 text-gray">{contact.places}</dd>
+      <div class="pt-4">
+        <T as="dt" class="text-sm text-on-dark" v={{ es: "Dónde estamos", en: "Where we are" }} />
+        <T as="dd" class="mt-2 font-semibold" v={{ es: contact.places, en: "Tarapoto and Lima, Peru" }} />
       </div>
     </dl>
   </div>
 </Layout>
-
-<script>
-  import { contact } from "../data/site";
-
-  const form = document.querySelector<HTMLFormElement>("#contact-form");
-  form?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const field = (name: string) => String(data.get(name) ?? "").trim();
-    const company = field("company");
-    const text = `Hola Archity, soy ${field("name")}${company ? ` de ${company}` : ""}. ${field("message")}`;
-    if ((event.submitter as HTMLButtonElement | null)?.value === "email") {
-      location.href = `mailto:${contact.email}?subject=${encodeURIComponent("Proyecto para Archity")}&body=${encodeURIComponent(text)}`;
-    } else {
-      window.open(`https://wa.me/51940771896?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-    }
-  });
-</script>
-
-<style>
-  .field { width: 100%; min-height: 3rem; border: 1px solid #8b8e95; padding: 0.75rem 0.875rem; font: inherit; font-weight: 400; background: #fff; }
-  textarea.field { resize: vertical; }
-</style>

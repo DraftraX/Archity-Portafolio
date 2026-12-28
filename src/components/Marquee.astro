@@ -1,0 +1,33 @@
+---
+// Cinta continua: el contenido se repite una vez (oculto a lectores) y se desplaza la mitad de su ancho.
+interface Props {
+  label: string;
+  seconds: number;
+  reverse?: boolean;
+}
+const { label, seconds, reverse = false } = Astro.props;
+---
+
+<div class="marquee" tabindex="0" role="group" aria-label={label} data-anim>
+  <div class:list={["track", { reverse }]} style={`--t:${seconds}s`}>
+    <ul class="group"><slot /></ul>
+    <ul class="group copy" aria-hidden="true"><slot /></ul>
+  </div>
+</div>
+
+<style>
+  .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .marquee:focus-visible { outline-offset: -3px; }
+  .track { display: flex; width: max-content; animation: slide var(--t) linear infinite; }
+  .track.reverse { animation-direction: reverse; }
+  .marquee:hover .track, .marquee:focus-within .track { animation-play-state: paused; }
+  .group { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { -webkit-mask-image: none; mask-image: none; }
+    .track { width: auto; justify-content: center; }
+    .group { flex-wrap: wrap; justify-content: center; }
+    .copy { display: none; }
+    .group :global([data-repeat]) { display: none; }
+  }
+</style>

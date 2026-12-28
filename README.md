@@ -1,6 +1,6 @@
 # archity.pe
 
-Sitio de Archity, empresa de software web en Perú (Tarapoto y Lima). Presenta sus cuatro líneas (Dev, Cloud, AI y Labs), los casos AltoPlanta, Flamingo Residencial y ERP Grupo Pineda, y los productos propios Vinkula y Sencillo.
+Sitio de Archity, empresa de software web en Perú (Tarapoto y Lima). Presenta sus servicios (software web, inteligencia artificial y nube), las empresas con las que trabaja, sus herramientas y cómo contactarla. No publica fichas de sistemas.
 
 Hecho con Astro 5 y Tailwind CSS 4, publicado en Cloudflare Pages.
 
@@ -17,8 +17,10 @@ npm test
 
 | Ruta | Contenido |
 |---|---|
-| `src/data/site.ts` | Textos, servicios, casos, productos y contacto (español e inglés) |
-| `src/data/brand.ts` | Símbolo y logotipos de Archity y sus submarcas, en trazados SVG |
+| `src/data/site.ts` | Textos, servicios, empresas, preguntas y contacto (español e inglés) |
+| `src/data/brand.ts` | Símbolo y logotipos de Archity, en trazados SVG |
+| `src/data/icons.ts` | Iconos de las herramientas (trazados de Simple Icons) |
+| `public/logos/mono/` | Logos de empresas en blanco, para el fondo azul; los originales están en `public/logos/` |
 | `src/components/` | Secciones y piezas de la interfaz |
 | `src/pages/` | Rutas públicas |
 | `public/_headers`, `public/_redirects` | Cabeceras de seguridad y redirecciones de Cloudflare Pages |
@@ -26,7 +28,7 @@ npm test
 
 ## Marca
 
-Blanco, negro, azul `#0266FF` y un gris neutro para texto secundario. Letra Schibsted Grotesk, servida desde el propio sitio.
+Gris cálido (`#F7F5F2`, marco `#D5D1CA`), azul marino (`#282F44`) y un acento naranja (`#DF5630`; `#C2431E` cuando lleva texto blanco). Letra Schibsted Grotesk, servida desde el propio sitio.
 
 ## Asistente
 

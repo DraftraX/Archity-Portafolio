@@ -37,7 +37,10 @@ test("envía el contexto de Archity a Gemini y devuelve únicamente la respuesta
     assert.match(endpoint, /gemini-3\.1-flash-lite:generateContent$/);
     assert.equal(options.headers["x-goog-api-key"], "test-key");
     const sent = JSON.parse(options.body);
-    assert.match(sent.systemInstruction.parts[0].text, /Vinkula CRM/);
+    const prompt = sent.systemInstruction.parts[0].text;
+    assert.match(prompt, /empresa de software web/);
+    assert.match(prompt, /Flamingo Residencial, Grupo Pineda, Peru Builds e Ikigai/);
+    assert.doesNotMatch(prompt, /AltoPlanta|Vinkula|Sencillo|Archity Labs|lotes?\b/i);
     assert.equal(sent.contents[0].parts[0].text, body.messages[0].text);
     return Response.json({ candidates: [{ content: { parts: [{ text: "Archity desarrolla software a medida." }] } }] });
   };

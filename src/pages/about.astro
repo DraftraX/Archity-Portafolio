@@ -3,13 +3,30 @@ import Layout from "../layouts/Layout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import Services from "../components/Services.astro";
 import Process from "../components/Process.astro";
+import T from "../components/T.astro";
+import { facts, founder } from "../data/site";
 ---
 
-<Layout title="Nosotros | Archity" description="Archity es una empresa de software web en Perú, con presencia en Tarapoto y Lima. Qué hacemos y cómo trabajamos.">
+<Layout title="Nosotros | Archity" description="Archity es una empresa peruana de software web, con IA y nube para empresas. Presencia en Tarapoto y Lima.">
   <PageIntro
-    title={{ es: "Una empresa peruana de software web", en: "A Peruvian web software company" }}
-    lead={{ es: "Archity es una startup con base en Tarapoto y Lima. Desarrollamos software web, ofrecemos IA y nube para empresas, y mantenemos nuestros propios sistemas.", en: "Archity is a startup based in Tarapoto and Lima. We build web software, offer AI and cloud for companies, and maintain our own systems." }}
-  />
+    tag={{ es: "Nosotros", en: "About" }}
+    title={{ es: "Una empresa peruana", en: "A Peruvian company" }}
+    soft={{ es: "de software web.", en: "for web software." }}
+    lead={{ es: "Archity es una startup con base en Tarapoto y Lima. Desarrollamos software web y ofrecemos inteligencia artificial y nube para empresas.", en: "Archity is a startup based in Tarapoto and Lima. We build web software and offer AI and cloud for companies." }}
+  >
+    <ul class="mt-12 grid gap-4 md:grid-cols-3">
+      {facts.map((fact) => (
+        <li class="card p-6">
+          <T as="h2" class="text-xl leading-snug" v={fact.title} />
+          <T as="p" class="mt-2 text-gray" v={fact.text} />
+        </li>
+      ))}
+    </ul>
+    <p class="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1">
+      <span><T v={{ es: "Fundador:", en: "Founder:" }} /> {founder.name}</span>
+      <a class="text-link" href={founder.href} target="_blank" rel="noopener noreferrer"><T v={{ es: "Ver los sistemas que ha construido", en: "See the systems he has built" }} /></a>
+    </p>
+  </PageIntro>
   <Process />
-  <div class="border-t border-line"><Services /></div>
+  <Services />
 </Layout>

@@ -1,32 +1,30 @@
 ---
 import Logo from "./Logo.astro";
 import T from "./T.astro";
-import { nav } from "../data/site";
+import { contact, cta, nav } from "../data/site";
 
 const path = Astro.url.pathname.replace(/\/$/, "");
 ---
 
-<a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-black focus:px-4 focus:py-3 focus:text-white">
-  <T v={{ es: "Saltar al contenido", en: "Skip to content" }} />
-</a>
-<header class="relative z-40 border-b border-line bg-white">
-  <div class="wrap flex h-[4.5rem] items-center justify-between gap-4">
-    <a href="/" class="flex min-h-11 items-center" aria-label="Archity, inicio">
-      <Logo class="h-7 w-auto" />
-    </a>
-    <div class="flex items-center gap-2 md:gap-8">
-      <nav id="site-menu" class="site-menu" aria-label="Principal">
-        {nav.map((item) => (
-          <a href={item.href} class="nav-link" aria-current={path === item.href ? "page" : undefined}>
-            <T v={item.label} />
-          </a>
-        ))}
-      </nav>
-      <button id="lang-toggle" type="button" class="min-h-11 min-w-11 cursor-pointer text-sm font-semibold" aria-label="Cambiar idioma / Change language">
+<a href="#contenido" class="skip"><T v={{ es: "Saltar al contenido", en: "Skip to content" }} /></a>
+<header class="bar">
+  <div class="capsule">
+    <a href="/" class="brand" aria-label="Archity, inicio"><Logo class="h-6 w-auto sm:h-7" /></a>
+    <nav id="site-menu" class="menu" aria-label="Principal">
+      {nav.map((item) => (
+        <a href={item.href} class="link" aria-current={path === item.href ? "page" : undefined}>
+          <T v={item.label} />
+        </a>
+      ))}
+      <a class="link menu-cta" href={contact.whatsapp} target="_blank" rel="noopener noreferrer"><T v={cta} /></a>
+    </nav>
+    <div class="actions">
+      <button id="lang-toggle" type="button" class="lang" aria-label="Cambiar idioma / Change language">
         <span id="lang-label">EN</span>
       </button>
-      <button id="menu-toggle" type="button" class="flex size-11 cursor-pointer items-center justify-center md:hidden" aria-controls="site-menu" aria-expanded="false" aria-label="Menú">
-        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h18M3 16h18" /></svg>
+      <a class="pill" href={contact.whatsapp} target="_blank" rel="noopener noreferrer"><T v={cta} /></a>
+      <button id="menu-toggle" type="button" class="burger" aria-controls="site-menu" aria-expanded="false" aria-label="Menú">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>
       </button>
     </div>
   </div>
@@ -44,7 +42,10 @@ const path = Astro.url.pathname.replace(/\/$/, "");
     if ((event.target as HTMLElement).closest("a")) setMenu(false);
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenu(false);
+    if (event.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      menuButton.focus();
+    }
   });
 
   // Selector ES / EN. El botón muestra el idioma al que se cambia.
@@ -61,7 +62,6 @@ const path = Astro.url.pathname.replace(/\/$/, "");
     document.querySelectorAll<HTMLElement>("[data-es][data-en]").forEach((el) => {
       el.textContent = el.dataset[lang] ?? el.textContent;
     });
-    window.dispatchEvent(new Event("resize"));
   };
   apply();
 
@@ -73,3 +73,34 @@ const path = Astro.url.pathname.replace(/\/$/, "");
     apply();
   });
 </script>
+
+<style>
+  .skip { position: absolute; left: 1rem; top: -10rem; z-index: 60; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.5rem; background: var(--color-navy); color: #fff; }
+  .skip:focus { top: 1rem; }
+  .bar { position: sticky; top: 0.75rem; z-index: 40; height: 0; }
+  .capsule {
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    width: min(66rem, calc(100% - 1rem)); margin: 0.75rem auto 0; padding: 0.375rem 0.5rem 0.375rem 1.125rem;
+    border: 1px solid #fff; border-radius: 999px; background: rgb(240 237 233 / 0.94); backdrop-filter: blur(14px);
+    box-shadow: 0 16px 40px -24px rgb(40 47 68 / 0.45), inset 0 0 0 1px rgb(40 47 68 / 0.04);
+  }
+  .brand { display: flex; align-items: center; min-height: 2.75rem; color: var(--color-navy); }
+  .actions { display: flex; align-items: center; gap: 0.375rem; }
+  .lang, .burger { display: inline-grid; place-items: center; min-width: 2.75rem; height: 2.75rem; border-radius: 999px; cursor: pointer; font-size: 0.875rem; font-weight: 700; }
+  .lang:hover, .burger:hover { background: #fff; }
+  .burger svg { width: 1.5rem; height: 1.5rem; }
+  .pill { display: none; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; background: #fff; font-size: 0.875rem; font-weight: 700; box-shadow: 0 6px 16px -10px rgb(40 47 68 / 0.5); transition: background-color 0.2s, color 0.2s; }
+  .pill:hover { background: var(--color-navy); color: #fff; }
+  .menu { display: none; }
+  .menu[data-open] {
+    display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: calc(100% + 0.5rem);
+    padding: 0.75rem 1.25rem; border-radius: 1.25rem; background: #fff; box-shadow: 0 24px 48px -20px rgb(40 47 68 / 0.45);
+  }
+  .link { display: flex; align-items: center; min-height: 2.75rem; padding-inline: 0.25rem; font-size: 0.9375rem; font-weight: 600; text-underline-offset: 0.45em; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; }
+  .link:hover, .link[aria-current="page"] { text-decoration-line: underline; }
+  @media (min-width: 40rem) { .pill { display: inline-flex; } .menu-cta { display: none; } }
+  @media (min-width: 62rem) {
+    .menu, .menu[data-open] { display: flex; flex-direction: row; gap: 1.5rem; position: static; padding: 0; background: none; box-shadow: none; }
+    .menu-cta, .burger { display: none; }
+  }
+</style>

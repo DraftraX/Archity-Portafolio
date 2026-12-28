@@ -3,10 +3,19 @@
 // respondía 200 con la portada a cualquier ruta (/.env, /admin…): auditoría de seguridad del 19-11-2026, H-05.
 import Layout from "../layouts/Layout.astro";
 import PageIntro from "../components/PageIntro.astro";
+import T from "../components/T.astro";
 ---
 
 <Layout title="Página no encontrada | Archity" withCta={false} noindex>
-  <PageIntro title={{ es: "Esta página no existe", en: "This page does not exist" }} lead={{ es: "Puede que la dirección haya cambiado.", en: "The address may have changed." }}>
-    <a href="/" class="text-link mt-8" data-es="Volver al inicio" data-en="Back to home">Volver al inicio</a>
+  <PageIntro
+    tag={{ es: "Error 404", en: "Error 404" }}
+    title={{ es: "Esta página no existe.", en: "This page does not exist." }}
+    soft={{ es: "Puede que haya cambiado.", en: "It may have moved." }}
+    lead={{ es: "Vuelve al inicio o escríbenos si buscabas algo en particular.", en: "Go back home or write to us if you were looking for something." }}
+  >
+    <p class="mt-8 flex flex-wrap items-center gap-6">
+      <a href="/" class="btn"><T v={{ es: "Volver al inicio", en: "Back to home" }} /></a>
+      <a href="/contact" class="text-link"><T v={{ es: "Contacto", en: "Contact" }} /></a>
+    </p>
   </PageIntro>
 </Layout>

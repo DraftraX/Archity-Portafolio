@@ -3,16 +3,36 @@ import T from "./T.astro";
 import { steps } from "../data/site";
 ---
 
-<section id="como-trabajamos" class="section border-t border-line">
-  <div class="wrap grid gap-10 lg:grid-cols-12">
-    <T as="h2" class="display-2 lg:col-span-5" v={{ es: "Cómo trabajamos", en: "How we work" }} />
-    <ul class="border-t border-black lg:col-span-7">
-      {steps.map((step) => (
-        <li class="border-b border-line py-7">
-          <T as="h3" class="display-3" v={step.title} />
-          <T as="p" class="mt-2 max-w-xl text-gray" v={step.text} />
+<section id="como-trabajamos" class="section process">
+  <div class="wrap">
+    <T as="p" class="tag" v={{ es: "Método", en: "Method" }} />
+    <h2 class="display-2 mt-5">
+      <T v={{ es: "Cómo trabajamos", en: "How we work" }} />
+    </h2>
+    <ol>
+      {steps.map((step, i) => (
+        <li>
+          <span class="num" aria-hidden="true">{i + 1}</span>
+          <T as="h3" class="title" v={step.title} />
+          <T as="p" class="text" v={step.text} />
         </li>
       ))}
-    </ul>
+    </ol>
   </div>
 </section>
+
+<style>
+  .process { padding-top: 0; }
+  ol { display: grid; gap: 2.5rem; margin: 3rem 0 0; padding: 0; list-style: none; }
+  li { position: relative; padding-left: 4.5rem; }
+  li::before { content: ""; position: absolute; left: 1.5rem; top: 3rem; bottom: -2.5rem; border-left: 2px dashed #c9c3ba; }
+  li:last-child::before { display: none; }
+  .num { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: linear-gradient(135deg, #46537c, var(--color-navy) 70%); color: #fff; font-weight: 700; }
+  .title { font-size: 1.3125rem; line-height: 1.25; letter-spacing: -0.015em; }
+  .text { margin-top: 0.625rem; max-width: 26rem; color: var(--color-gray); }
+  @media (min-width: 56rem) {
+    ol { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+    li { padding: 4.5rem 0 0; }
+    li::before { left: 3.75rem; right: -1.75rem; top: 1.5rem; bottom: auto; border-left: 0; border-top: 2px dashed #c9c3ba; }
+  }
+</style>

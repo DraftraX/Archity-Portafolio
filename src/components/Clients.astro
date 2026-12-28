@@ -1,0 +1,33 @@
+---
+import T from "./T.astro";
+import Marquee from "./Marquee.astro";
+import { companies } from "../data/site";
+
+// Se listan dos veces dentro de cada grupo para que la cinta cubra pantallas anchas.
+const row = [...companies.map((c) => ({ ...c, repeat: false })), ...companies.map((c) => ({ ...c, repeat: true }))];
+---
+
+<section class="clients" aria-labelledby="empresas-titulo">
+  <T as="h2" id="empresas-titulo" class="heading" v={{ es: "Empresas con las que trabajamos", en: "Companies we work with" }} />
+  <Marquee label="Empresas con las que trabajamos" seconds={38}>
+    {row.map((company) => (
+      <li class="logo" data-repeat={company.repeat ? "" : undefined} aria-hidden={company.repeat ? "true" : undefined}>
+        <img src={company.src} alt={company.repeat ? "" : company.name} width={company.width} height={company.height} class={company.name.split(" ")[0].toLowerCase()} decoding="async" />
+      </li>
+    ))}
+  </Marquee>
+</section>
+
+<style>
+  .clients { padding-block: 3rem 2.5rem; }
+  .heading { margin-bottom: 1.75rem; padding-inline: 1rem; text-align: center; font-size: 0.9375rem; font-weight: 600; color: var(--color-on-dark); }
+  .logo { display: flex; align-items: center; justify-content: center; height: 4.5rem; padding-inline: clamp(1.75rem, 3.5vw, 3rem); }
+  img { display: block; width: auto; max-width: none; opacity: 0.88; }
+  .flamingo { height: 3.25rem; }
+  .grupo { height: 4rem; }
+  .peru { height: 3.5rem; }
+  .ikigai { height: 3.75rem; }
+  @media (max-width: 40rem) {
+    .flamingo { height: 2.5rem; } .grupo { height: 3.125rem; } .peru { height: 2.75rem; } .ikigai { height: 2.5rem; }
+  }
+</style>

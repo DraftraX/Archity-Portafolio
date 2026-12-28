@@ -3,14 +3,22 @@ import T from "./T.astro";
 import type { Text } from "../data/site";
 
 interface Props {
+  tag: Text;
   title: Text;
+  soft: Text;
   lead: Text;
 }
-const { title, lead } = Astro.props;
+const { tag, title, soft, lead } = Astro.props;
 ---
 
-<div class="wrap pt-16 pb-14 md:pt-24 md:pb-20">
-  <T as="h1" class="display-1 max-w-4xl" v={title} />
-  <T as="p" class="mt-7 max-w-2xl text-lg text-gray md:text-xl" v={lead} />
+<div class="wrap intro">
+  <p class="rise" style="--i:0"><T class="tag" v={tag} /></p>
+  <h1 class="display-1 rise mt-5 max-w-4xl" style="--i:1"><T v={title} /><T class="soft" v={soft} /></h1>
+  <p class="rise mt-6 max-w-2xl text-lg text-gray" style="--i:2"><T v={lead} /></p>
   <slot />
 </div>
+
+<style>
+  .intro { padding-block: 9rem 4rem; }
+  @media (min-width: 64rem) { .intro { padding-block: 11rem 5rem; } }
+</style>

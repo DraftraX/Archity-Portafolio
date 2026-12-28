@@ -1,0 +1,112 @@
+---
+import T from "./T.astro";
+import { examples } from "../data/site";
+---
+
+<div class="stack" data-stack role="group" aria-roledescription="carrusel" aria-label="Ejemplos de lo que hacemos">
+  <T as="p" class="stack-label" v={{ es: "Ejemplos de lo que hacemos", en: "Examples of what we do" }} />
+  <ul class="pile">
+    {examples.map((card, i) => (
+      <li class="item card" data-pos={i} aria-hidden={i === 0 ? undefined : "true"}>
+        <T as="h2" class="title" v={card.title} />
+        <T as="p" class="text" v={card.text} />
+        <p class="tags">{card.tags.map((tag) => <T class="chip" v={tag} />)}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="controls" data-controls hidden>
+    <button type="button" class="icon-btn" data-step="-1" aria-label="Ejemplo anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <button type="button" class="icon-btn" data-step="1" aria-label="Ejemplo siguiente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+    <button type="button" class="icon-btn" data-motion-toggle aria-pressed="false" aria-label="Pausar animaciones">
+      <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" /></svg>
+      <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg>
+    </button>
+    <p class="count" aria-hidden="true"><span data-count>1</span> / {examples.length}</p>
+  </div>
+  <p class="sr-only" aria-live="polite" data-announce></p>
+</div>
+
+<script>
+  const stack = document.querySelector<HTMLElement>("[data-stack]");
+  if (stack) {
+    const cards = [...stack.querySelectorAll<HTMLElement>(".item")];
+    const controls = stack.querySelector<HTMLElement>("[data-controls]");
+    const count = stack.querySelector<HTMLElement>("[data-count]");
+    const announce = stack.querySelector<HTMLElement>("[data-announce]");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = stack.querySelector<HTMLButtonElement>("[data-motion-toggle]");
+    let current = 0;
+    let visible = true;
+    let held = false;
+
+    const show = (index: number, byUser = false) => {
+      current = (index + cards.length) % cards.length;
+      cards.forEach((card, i) => {
+        const pos = (i - current + cards.length) % cards.length;
+        card.dataset.pos = String(pos);
+        if (pos === 0) card.removeAttribute("aria-hidden");
+        else card.setAttribute("aria-hidden", "true");
+      });
+      if (count) count.textContent = String(current + 1);
+      if (byUser && announce) announce.textContent = cards[current].textContent?.replace(/\s+/g, " ").trim() ?? "";
+    };
+
+    controls?.removeAttribute("hidden");
+    stack.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((button) => {
+      button.addEventListener("click", () => show(current + Number(button.dataset.step), true));
+    });
+    stack.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      show(current + (event.key === "ArrowRight" ? 1 : -1), true);
+    });
+    motion?.addEventListener("click", () => {
+      const paused = document.documentElement.dataset.motion !== "paused";
+      if (paused) document.documentElement.dataset.motion = "paused";
+      else delete document.documentElement.dataset.motion;
+      motion.setAttribute("aria-pressed", String(paused));
+    });
+    if (reduced.matches) motion?.setAttribute("hidden", "");
+
+    stack.addEventListener("pointerenter", () => (held = true));
+    stack.addEventListener("pointerleave", () => (held = false));
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(stack);
+    }
+    setInterval(() => {
+      const paused = document.documentElement.dataset.motion === "paused";
+      if (visible && !held && !paused && !reduced.matches && !document.hidden && !stack.matches(":focus-within")) show(current + 1);
+    }, 4200);
+  }
+</script>
+
+<style>
+  .stack { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 23rem); }
+  .stack-label { margin-bottom: 0.75rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-gray); }
+  .pile { display: grid; margin: 0; padding: 0 0 1rem 2.75rem; list-style: none; }
+  .item { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem 1.25rem; transform-origin: left bottom; transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.2, 1), opacity 0.7s; }
+  .item[data-pos="0"] { z-index: 4; }
+  .item[data-pos="1"] { z-index: 3; transform: translate(-1.375rem, 0.5rem) rotate(-3.500deg) scale(0.95); opacity: 0.85; filter: blur(2px); }
+  .item[data-pos="2"] { z-index: 2; transform: translate(-2.625rem, 1rem) rotate(-7deg) scale(0.9); opacity: 0.55; filter: blur(3.5px); }
+  .item[data-pos="3"] { z-index: 1; transform: translate(1.5rem, -0.75rem) scale(0.94); opacity: 0; }
+  .title { font-size: 1.0625rem; line-height: 1.3; }
+  .text { color: var(--color-gray); font-size: 0.9375rem; line-height: 1.45; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.25rem; }
+  .chip { border-radius: 0.3rem; background: #e6e9f2; padding: 0.2rem 0.55rem; font-size: 0.75rem; font-weight: 600; color: var(--color-navy); }
+  .controls { display: flex; align-items: center; gap: 0.5rem; padding-left: 2.75rem; }
+  @media (min-width: 40rem) {
+    .stack { width: 27rem; grid-template-columns: 23rem 2.75rem; column-gap: 1.25rem; align-items: center; }
+    .stack-label { grid-column: 1 / -1; }
+    .pile { padding-bottom: 0; }
+    .controls { flex-direction: column; padding: 0; gap: 0.375rem; }
+    .count { display: none; }
+  }
+  .controls[hidden], [data-motion-toggle][hidden] { display: none; }
+  .count { margin-left: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-gray); font-variant-numeric: tabular-nums; }
+  .i-play, [aria-pressed="true"] .i-pause { display: none; }
+  [aria-pressed="true"] .i-play { display: block; }
+</style>

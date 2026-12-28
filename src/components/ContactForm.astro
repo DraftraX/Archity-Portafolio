@@ -1,0 +1,49 @@
+---
+import T from "./T.astro";
+---
+
+<form id="contact-form" class="card form">
+  <label>
+    <T v={{ es: "Tu nombre", en: "Your name" }} />
+    <input class="field" type="text" name="name" autocomplete="name" required maxlength="80" />
+  </label>
+  <label>
+    <T v={{ es: "Tu empresa (opcional)", en: "Your company (optional)" }} />
+    <input class="field" type="text" name="company" autocomplete="organization" maxlength="80" />
+  </label>
+  <label>
+    <T v={{ es: "Qué necesitas", en: "What you need" }} />
+    <textarea class="field" name="message" rows="4" required maxlength="800"></textarea>
+  </label>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <button class="btn" type="submit" value="whatsapp"><T v={{ es: "Enviar por WhatsApp", en: "Send via WhatsApp" }} /></button>
+    <button class="text-link cursor-pointer" type="submit" value="email"><T v={{ es: "Enviar por correo", en: "Send by email" }} /></button>
+  </div>
+  <T as="p" class="note" v={{ es: "Se abre WhatsApp o tu programa de correo con el mensaje listo. Esta página no guarda lo que escribes.", en: "WhatsApp or your email app opens with the message ready. This page does not store what you type." }} />
+</form>
+
+<script>
+  import { contact } from "../data/site";
+
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const field = (name: string) => String(data.get(name) ?? "").trim();
+    const company = field("company");
+    const text = `Hola Archity, soy ${field("name")}${company ? ` de ${company}` : ""}. ${field("message")}`;
+    if ((event.submitter as HTMLButtonElement | null)?.value === "email") {
+      location.href = `mailto:${contact.email}?subject=${encodeURIComponent("Proyecto para Archity")}&body=${encodeURIComponent(text)}`;
+    } else {
+      window.open(`https://wa.me/51940771896?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+  });
+</script>
+
+<style>
+  .form { display: flex; flex-direction: column; gap: 1.125rem; padding: clamp(1.25rem, 3vw, 2rem); color: var(--color-ink); }
+  label { display: flex; flex-direction: column; gap: 0.4rem; font-weight: 600; font-size: 0.9375rem; }
+  .field { width: 100%; min-height: 3rem; border: 1px solid #8a8a93; border-radius: 0.5rem; padding: 0.75rem 0.875rem; font: inherit; font-size: 1rem; font-weight: 400; background: #fbfaf9; }
+  textarea.field { resize: vertical; }
+  .note { font-size: 0.8125rem; color: var(--color-gray); }
+</style>
