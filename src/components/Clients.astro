@@ -1,0 +1,24 @@
+---
+import T from "./T.astro";
+import { clients } from "../data/site";
+---
+
+<section id="clients" class="border-t border-line py-20">
+  <div class="wrap">
+    <T as="h2" class="display-3" v={{ es: "Trabajan con nosotros", en: "They work with us" }} />
+    <ul class="mt-10 grid grid-cols-2 items-center gap-x-8 gap-y-10 md:grid-cols-4">
+      {clients.map((client) => (
+        <li class="flex h-24 items-center justify-center md:h-28">
+          <img
+            src={client.logo}
+            width={client.width}
+            height={client.height}
+            alt={client.name}
+            loading="lazy"
+            class:list={["w-auto max-w-full object-contain", client.width === client.height ? "max-h-full" : "max-h-16 md:max-h-20"]}
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

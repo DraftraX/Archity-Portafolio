@@ -1,94 +1,71 @@
 ---
+import "@fontsource-variable/schibsted-grotesk";
 import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 import AssistantChat from "../components/AssistantChat.astro";
+import { contact } from "../data/site";
 
 interface Props {
   title?: string;
   description?: string;
-  flexBody?: boolean;
+  withCta?: boolean;
+  noindex?: boolean;
 }
 
 const {
-  title = "Archity — Product Design & Software Engineering Studio",
-  description = "Portafolio oficial de Archity: diseño de software, plataformas SaaS inmobiliarias, ERPs industriales y experiencias digitales.",
-  flexBody = false,
+  title = "Archity, empresa de software en Perú",
+  description = "Archity desarrolla sistemas a medida, plataformas web y automatización para negocios en el Perú. Desde Tarapoto y Lima.",
+  withCta = true,
+  noindex = false,
 } = Astro.props;
+
+const site = Astro.site ?? new URL("https://archity.pe");
+const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, "$1"), site).href;
+const image = new URL("/og.jpg", site).href;
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Archity",
+  url: site.href,
+  logo: new URL("/apple-touch-icon.png", site).href,
+  email: contact.email,
+  telephone: "+51940771896",
+  address: [
+    { "@type": "PostalAddress", addressLocality: "Tarapoto", addressRegion: "San Martín", addressCountry: "PE" },
+    { "@type": "PostalAddress", addressLocality: "Lima", addressCountry: "PE" },
+  ],
+  sameAs: [contact.linkedin, contact.facebook],
+};
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth h-full antialiased">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Archity" />
+    <meta property="og:locale" content="es_PE" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-
-    <!-- Fuentes oficiales del diseño Crayon / creative-artsy: Handjet, Just Me Again Down Here, DM Mono e Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Handjet:wght,ELGR,ELSH@700..900,1,7&family=Inter:wght@400;500;600;700&family=Just+Me+Again+Down+Here&display=swap"
-      rel="stylesheet"
-    />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
   </head>
-  <body class="t-creative-artsy min-h-screen w-full overflow-x-clip bg-[var(--ca-surface)] text-[var(--ca-ink)] antialiased m-0 p-0">
-    <div
-      class={`t-creative-artsy min-h-screen w-full overflow-x-clip bg-[var(--ca-surface)] text-[var(--ca-ink)] antialiased ${
-        flexBody ? "flex flex-col" : ""
-      }`}
-    >
-      <div aria-hidden="true" class="ca-grain pointer-events-none fixed inset-0 z-[1] mix-blend-multiply"></div>
-      <slot />
-    </div>
+  <body class="flex min-h-screen flex-col">
+    <Header />
+    <main id="contenido" class="flex-1"><slot /></main>
+    <Footer withCta={withCta} />
     <AssistantChat />
-
-    <script>
-      // Seguimiento global en tiempo real para el cuadro inversor de colores ([data-invert-zone]) y el círculo VER/SEE ([data-see-zone])
-      const setupLenses = (zoneSel: string, lensSel: string) => {
-        document.querySelectorAll<HTMLElement>(zoneSel).forEach((zone) => {
-          const lens = zone.querySelector<HTMLElement>(lensSel);
-          if (!lens) return;
-          let raf = 0;
-
-          const moveLens = (clientX: number, clientY: number) => {
-            cancelAnimationFrame(raf);
-            raf = requestAnimationFrame(() => {
-              const rect = zone.getBoundingClientRect();
-              if (!rect.width || !rect.height) return;
-              const x = clientX - rect.left;
-              const y = clientY - rect.top;
-              lens.style.left = `${x}px`;
-              lens.style.top = `${y}px`;
-              lens.style.transform = "scale(1)";
-            });
-          };
-
-          zone.addEventListener("mouseenter", (e) => {
-            zone.classList.add("is-hovered");
-            moveLens(e.clientX, e.clientY);
-          });
-
-          zone.addEventListener("mousemove", (e) => {
-            if (!zone.classList.contains("is-hovered")) {
-              zone.classList.add("is-hovered");
-            }
-            moveLens(e.clientX, e.clientY);
-          });
-
-          zone.addEventListener("mouseleave", () => {
-            zone.classList.remove("is-hovered");
-            lens.style.transform = "scale(0.35)";
-          });
-        });
-      };
-
-      setupLenses("[data-invert-zone]", "[data-cursor-lens]");
-      setupLenses("[data-see-zone]", "[data-see-lens]");
-    </script>
   </body>
 </html>

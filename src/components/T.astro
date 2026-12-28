@@ -1,0 +1,15 @@
+---
+import type { Text } from "../data/site";
+
+// Texto bilingüe: el selector de idioma de Header.astro reemplaza el contenido con data-es / data-en.
+interface Props {
+  v: Text;
+  as?: "span" | "p" | "h1" | "h2" | "h3" | "li" | "dd" | "dt";
+  class?: string;
+  id?: string;
+}
+
+const { v, as: Tag = "span", ...rest } = Astro.props;
+---
+
+<Tag {...rest} data-es={v.es} data-en={v.en}>{v.es}</Tag>

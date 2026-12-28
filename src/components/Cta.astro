@@ -1,0 +1,9 @@
+---
+import T from "./T.astro";
+import { contact, cta } from "../data/site";
+---
+
+<a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" class="btn">
+  <T v={cta} />
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+</a>

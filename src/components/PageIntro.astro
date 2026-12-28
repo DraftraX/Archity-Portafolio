@@ -1,0 +1,16 @@
+---
+import T from "./T.astro";
+import type { Text } from "../data/site";
+
+interface Props {
+  title: Text;
+  lead: Text;
+}
+const { title, lead } = Astro.props;
+---
+
+<div class="wrap pt-16 pb-14 md:pt-24 md:pb-20">
+  <T as="h1" class="display-1 max-w-4xl" v={title} />
+  <T as="p" class="mt-7 max-w-2xl text-lg text-gray md:text-xl" v={lead} />
+  <slot />
+</div>

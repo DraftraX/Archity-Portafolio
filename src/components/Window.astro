@@ -1,0 +1,16 @@
+---
+import type { Shot } from "../data/site";
+
+// La ventana del logotipo: la captura se ve a través del recorte con la esquina en chaflán.
+interface Props {
+  shot: Shot;
+  eager?: boolean;
+  class?: string;
+}
+
+const { shot, eager = false, class: className } = Astro.props;
+---
+
+<div class:list={["window", className]}>
+  <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+</div>

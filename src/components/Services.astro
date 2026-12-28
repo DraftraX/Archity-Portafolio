@@ -1,0 +1,38 @@
+---
+import T from "./T.astro";
+import Logo from "./Logo.astro";
+import { LOCKUPS } from "../data/brand";
+import { services } from "../data/site";
+
+// Misma altura de símbolo (2.75rem) en las cuatro submarcas.
+const height = (name: keyof typeof LOCKUPS) => {
+  const l = LOCKUPS[name];
+  return `${(2.75 * l.h) / (878 * (l.sym?.s ?? 1))}rem`;
+};
+---
+
+<section id="servicios" class="section">
+  <div class="wrap">
+    <T as="h2" class="display-2 max-w-3xl" v={{ es: "Qué hacemos", en: "What we do" }} />
+    <div class="mt-12 border-t border-black">
+      {services.map((service) => (
+        <article id={service.id} class="grid gap-7 border-b border-line py-10 lg:grid-cols-12 lg:gap-8 lg:py-14">
+          <div class="lg:col-span-4">
+            <div style={`height:${height(service.lockup)}`}>
+              <Logo name={service.lockup} label={service.name} class="h-full w-auto max-w-full" />
+            </div>
+          </div>
+          <div class="lg:col-span-4">
+            <T as="h3" class="display-3" v={service.title} />
+            <T as="p" class="mt-3 text-gray" v={service.summary} />
+          </div>
+          <ul class="self-start border-t border-line lg:col-span-4">
+            {service.delivers.map((item) => (
+              <T as="li" class="border-b border-line py-3 last:border-b-0" v={item} />
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

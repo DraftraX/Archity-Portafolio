@@ -5,7 +5,7 @@
 1. Entra a [Google AI Studio](https://aistudio.google.com/apikey) con tu cuenta de Google. Acepta las condiciones y crea o selecciona un proyecto; después crea una clave de Gemini. Si el proyecto ya existe en Google Cloud y no aparece, impórtalo desde la sección Projects de AI Studio.
 2. Comprueba en [precios y límites de Gemini](https://ai.google.dev/gemini-api/docs/pricing) que tu proyecto tenga disponible el nivel gratuito para `gemini-3.1-flash-lite`. Los límites dependen del proyecto y pueden cambiar. No actives facturación si quieres mantenerte únicamente en el nivel gratuito.
 3. En Cloudflare, abre **Workers & Pages**, selecciona el proyecto de Archity y entra a **Settings → Variables and Secrets → Add**. En el entorno de producción, crea `GEMINI_API_KEY`, pega allí la clave, selecciona **Encrypt** y guarda.
-4. Vuelve a desplegar la versión de producción para que la función reciba el secreto y prueba el botón «¿Hablamos?» en el sitio. No pegues la clave en el código, GitHub ni una conversación.
+4. Vuelve a desplegar la versión de producción para que la función reciba el secreto y prueba el botón «Asistente» en el sitio. No pegues la clave en el código, GitHub ni una conversación.
 
 La función de `/api/chat` consulta Gemini desde el servidor y no entrega la clave al navegador. Si el secreto no está configurado, el chat ofrece contactar al equipo por WhatsApp. El historial permanece en la página durante la sesión; el mensaje se envía a Google para obtener la respuesta. Google indica que el contenido del nivel gratuito puede utilizarse para mejorar sus productos: evita compartir información confidencial hasta elegir el tratamiento de datos adecuado.
 

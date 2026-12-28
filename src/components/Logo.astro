@@ -1,0 +1,24 @@
+---
+import { LOCKUPS, SYMBOL, type LockupName } from "../data/brand";
+
+interface Props {
+  name?: LockupName;
+  label?: string;
+  class?: string;
+}
+
+const { name = "full", label = "Archity", class: className } = Astro.props;
+const l = LOCKUPS[name];
+---
+
+<svg class={className} viewBox={`0 0 ${l.w} ${l.h}`} fill="currentColor" role="img" aria-label={label}>
+  {l.sym && (
+    <path
+      transform={`translate(${l.sym.x} ${l.sym.y}) scale(${l.sym.s})`}
+      d={SYMBOL.a + SYMBOL.b}
+      fill={name === "cloud" ? "var(--color-blue)" : "currentColor"}
+    />
+  )}
+  <path fill-rule="evenodd" d={l.text} />
+  {l.accent && <path fill-rule="evenodd" d={l.accent} fill="var(--color-blue)" />}
+</svg>
