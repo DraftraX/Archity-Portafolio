@@ -6,7 +6,7 @@ import { products } from "../data/site";
 <section id="productos" class="section border-t border-line">
   <div class="wrap">
     <T as="h2" class="display-2" v={{ es: "Productos propios", en: "Our products" }} />
-    <T as="p" class="mt-5 max-w-xl text-lg text-gray" v={{ es: "Software que creamos y mantenemos nosotros, pensado para equipos que venden inmuebles y cobran en cuotas.", en: "Software we build and maintain ourselves, made for teams that sell property and collect instalments." }} />
+    <T as="p" class="mt-5 max-w-xl text-lg text-gray" v={{ es: "Software que creamos y mantenemos nosotros, para equipos que venden y cobran en cuotas.", en: "Software we build and maintain ourselves, for teams that sell and collect in instalments." }} />
     <div class="mt-12 grid border-t border-black md:grid-cols-2">
       {products.map((product, index) => (
         <article class:list={["flex gap-6 border-b border-line py-10", index === 0 ? "md:border-r md:pr-10" : "md:pl-10"]}>

@@ -25,7 +25,7 @@ export const services = [
     id: "dev",
     lockup: "dev" as const,
     name: "Archity Dev",
-    title: t("Desarrollo a medida", "Custom development"),
+    title: t("Software web a medida", "Custom web software"),
     summary: t(
       "Sistemas y páginas web hechos para la forma en que trabaja tu negocio.",
       "Systems and websites built around the way your business works.",
@@ -40,7 +40,7 @@ export const services = [
     id: "cloud",
     lockup: "cloud" as const,
     name: "Archity Cloud",
-    title: t("Infraestructura y operación", "Infrastructure and operations"),
+    title: t("La nube para tu sistema", "The cloud for your system"),
     summary: t(
       "Ponemos tu sistema en internet y nos ocupamos de que siga funcionando.",
       "We put your system online and keep it running.",
@@ -55,7 +55,7 @@ export const services = [
     id: "ai",
     lockup: "ai" as const,
     name: "Archity AI",
-    title: t("Automatización y asistentes", "Automation and assistants"),
+    title: t("Inteligencia artificial para tu empresa", "AI for your company"),
     summary: t(
       "Quitamos tareas repetitivas y respondemos consultas con la información de tu empresa.",
       "We remove repetitive tasks and answer questions using your company's information.",
@@ -76,6 +76,7 @@ export const services = [
       "We build and maintain our own software, and use it to learn what works.",
     ),
     delivers: [
+      t("AltoPlanta: plataforma para inmobiliarias", "AltoPlanta: platform for real estate companies"),
       t("Vinkula: seguimiento de clientes y ventas", "Vinkula: customer and sales follow-up"),
       t("Sencillo: contratos, cuotas y cobranzas", "Sencillo: contracts, instalments and collections"),
     ],
@@ -90,84 +91,66 @@ export interface Shot {
 }
 
 export const shots = {
-  altoplanta: {
-    src: "/shots/altoplanta-inicio.webp",
-    width: 1440,
-    height: 792,
-    alt: "Portada de altoplanta.com con el buscador de terrenos y viviendas por ciudad o distrito",
-  },
-  altoplantaMapa: {
-    src: "/shots/altoplanta-mapa.webp",
-    width: 1440,
-    height: 440,
-    alt: "Mapa del Perú en AltoPlanta junto a la lista de propiedades publicadas",
-  },
-  flamingo: {
-    src: "/shots/flamingo-inicio.webp",
-    width: 1440,
-    height: 870,
-    alt: "Portada de flamingo.pe con la vista aérea del proyecto en Tarapoto",
-  },
-  flamingoPlano: {
-    src: "/shots/flamingo-masterplan.webp",
-    width: 1136,
-    height: 612,
-    alt: "Masterplan 360° de Flamingo Residencial: foto aérea con los lotes marcados por manzana",
-  },
+  altoplanta: { src: "/shots/altoplanta-inicio.webp", width: 1440, height: 792, alt: "Portada de altoplanta.com con su buscador" },
+  flamingo: { src: "/shots/flamingo-inicio.webp", width: 1440, height: 530, alt: "Portada de flamingo.pe con una vista aérea del proyecto" },
 } satisfies Record<string, Shot>;
 
 export interface Case {
   name: string;
+  role: Text;
+  shot?: Shot;
+  live?: { href: string; label: string };
   href: string;
   logo: { src: string; width: number; height: number };
-  shot?: Shot;
   problem: Text;
   built: Text;
   result: Text;
-  live?: { href: string; label: string };
 }
 
 export const cases: Case[] = [
   {
     name: "AltoPlanta",
+    role: t("Nuestro sistema estrella", "Our flagship system"),
     href: "/productos/altoplanta",
     logo: { src: "/logos/altoplanta-logo.webp", width: 512, height: 512 },
     shot: shots.altoplanta,
     problem: t(
-      "Quien busca un terreno necesita saber dónde está y cómo se ve antes de ir a visitarlo.",
-      "Land buyers need to know where a plot is and what it looks like before visiting.",
+      "Muchas empresas inmobiliarias publican, atienden y cobran con herramientas que no se hablan entre sí.",
+      "Many real estate companies publish, follow up and collect with tools that do not talk to each other.",
     ),
     built: t(
-      "Un portal inmobiliario con búsqueda en mapa, planos de lotes, recorridos 360° y una página propia para cada inmobiliaria.",
-      "A real estate portal with map search, lot plans, 360° tours and a dedicated page for each agency.",
+      "Una plataforma web para muchas empresas a la vez, cada una con su marca, su equipo y sus datos separados.",
+      "A web platform for many companies at once, each with its own brand, team and separate data.",
     ),
     result: t(
-      "Está en línea: se pueden buscar propiedades por ciudad y verlas sobre el mapa.",
-      "It is live: you can search properties by city and see them on the map.",
+      "Está en línea, con agencias registradas que publican en ella.",
+      "It is live, with registered agencies publishing on it.",
     ),
     live: { href: "https://altoplanta.com/", label: "altoplanta.com" },
   },
   {
     name: "Flamingo Residencial",
+    role: t("Cliente", "Client"),
     href: "/productos/proyect-flamingo",
     logo: { src: "/logos/flamingo-trusted.png", width: 1311, height: 380 },
     shot: shots.flamingo,
     problem: t(
-      "Mostrar un proyecto de lotes a personas que todavía no pueden recorrerlo.",
-      "Showing a land development to people who cannot walk through it yet.",
+      "Necesitaba una web propia para presentar su proyecto y recibir consultas.",
+      "They needed their own website to present the project and receive enquiries.",
     ),
     built: t(
-      "La web del proyecto, con vista aérea y un masterplan 360° sobre foto de dron que muestra los lotes y el entorno.",
-      "The project website, with aerial views and a 360° masterplan on drone photography showing the lots and surroundings.",
+      "Su página web completa: diseño, desarrollo, vista aérea y un recorrido interactivo.",
+      "Their complete website: design, development, aerial view and an interactive tour.",
     ),
     result: t(
-      "Está en línea: el visitante recorre el masterplan y puede escribir por WhatsApp.",
-      "It is live: visitors explore the masterplan and can message on WhatsApp.",
+      "Está en línea: el visitante recorre el proyecto y escribe por WhatsApp.",
+      "It is live: visitors tour the project and write on WhatsApp.",
     ),
     live: { href: "https://flamingo.pe/", label: "flamingo.pe" },
   },
   {
     name: "ERP Grupo Pineda",
+    role: t("Cliente", "Client"),
     href: "/productos/grupo-pineda",
     logo: { src: "/logos/grupo-pineda-logo.svg", width: 1150, height: 550 },
     problem: t(
@@ -230,9 +213,11 @@ export const steps = [
   },
 ];
 
-export const clients = [
-  { name: "Flamingo Residencial", logo: "/logos/flamingo-trusted.png", width: 1311, height: 380 },
-  { name: "Grupo Pineda", logo: "/logos/grupo-pineda-logo.svg", width: 1150, height: 550 },
-  { name: "Peru Builds", logo: "/logos/peru-builds-logo.png", width: 1600, height: 560 },
-  { name: "Ikigai Condominio Campestre", logo: "/logos/ikigai-logo.png", width: 554, height: 554 },
+/** Recorrido de una venta dentro de un sistema: se ve en la ventana de la portada. */
+export const flow = [
+  { name: t("Pedido", "Order"), text: t("El cliente pide y queda registrado.", "The customer orders and it is recorded.") },
+  { name: t("Almacén", "Stock"), text: t("Se aparta lo que hay en stock.", "Available stock is set aside.") },
+  { name: t("Despacho", "Dispatch"), text: t("La entrega sale con su guía.", "The delivery leaves with its paperwork.") },
+  { name: t("Factura", "Invoice"), text: t("Se emite con los mismos datos.", "It is issued with the same data.") },
+  { name: t("Cobro", "Payment"), text: t("Se anota el pago y la venta se cierra.", "The payment is logged and the sale closes.") },
 ];

@@ -2,16 +2,14 @@
 import T from "./T.astro";
 import Cta from "./Cta.astro";
 import { SYMBOL } from "../data/brand";
-import { contact, shots } from "../data/site";
-
-const shot = shots.flamingoPlano;
+import { contact, flow } from "../data/site";
 ---
 
 <section class="hero" data-hero>
   <div class="hero-stage wrap" data-stage>
     <div class="hero-copy" data-copy>
       <T as="h1" class="hero-title" v={{ es: "Software para vender, cobrar y operar tu empresa.", en: "Software to sell, collect and run your business." }} />
-      <T as="p" class="mt-4 max-w-md text-gray md:mt-6 md:text-xl" v={{ es: "Somos una empresa peruana que desarrolla sistemas a medida, plataformas web y automatización.", en: "We are a Peruvian company building custom systems, web platforms and automation." }} />
+      <T as="p" class="mt-4 max-w-md text-gray md:mt-6 md:text-xl" v={{ es: "Somos una empresa peruana de software web. También llevamos la IA a tu empresa y tu sistema a la nube.", en: "We are a Peruvian web software company. We also bring AI to your business and your system to the cloud." }} />
       <div class="mt-6 flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-8 md:mt-9">
         <Cta />
         <a class="text-link" href={`mailto:${contact.email}`}>{contact.email}</a>
@@ -20,16 +18,21 @@ const shot = shots.flamingoPlano;
 
     <figure class="hero-mark" data-mark>
       <div class="hero-window" data-window>
-        <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} fetchpriority="high" />
+        <ol class="flow">
+          {flow.map((step, i) => (
+            <li style={`--i:${i}`}>
+              <T as="b" v={step.name} />
+              <T as="span" v={step.text} />
+            </li>
+          ))}
+        </ol>
       </div>
       <svg class="hero-frames" viewBox={`0 0 ${SYMBOL.width} ${SYMBOL.height}`} aria-hidden="true" data-frames>
         <path d={SYMBOL.a} />
         <path d={SYMBOL.b} />
       </svg>
       <figcaption class="hero-caption" data-caption>
-        <a href="/productos/proyect-flamingo" class="text-link text-sm">
-          <T v={{ es: "En la ventana: Flamingo Residencial", en: "In the window: Flamingo Residencial" }} />
-        </a>
+        <T class="text-sm font-bold" v={{ es: "Una venta, de principio a fin, en un solo sistema", en: "One sale, start to finish, in a single system" }} />
       </figcaption>
     </figure>
   </div>
@@ -119,15 +122,26 @@ const shot = shots.flamingoPlano;
   .hero-copy { position: relative; z-index: 1; }
   .hero-mark { position: relative; justify-self: center; width: min(100%, 30rem); aspect-ratio: 846 / 878; margin: 0; }
   .hero-window {
-    position: absolute; z-index: 2; overflow: hidden; background: var(--color-line);
+    position: absolute; z-index: 2; overflow: hidden; background: var(--color-blue); color: #fff; container-type: size;
     left: 23.4%; top: 22.55%; width: 53.2%; height: 54.9%;
     --chamfer: 29.6%;
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%);
   }
   /* Sin JavaScript el chaflán se expresa en porcentaje de cada eje. */
   .hero-window:not([style]) { clip-path: polygon(0 0, 100% 0, 100% 72.4%, 70.4% 100%, 0 100%); }
-  .hero-window img { width: 100%; height: 100%; object-fit: cover; animation: settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  @keyframes settle { from { transform: scale(1.12); } }
+  .flow { display: grid; grid-template-rows: repeat(5, 1fr); height: 100%; margin: 0; padding: 0; list-style: none; }
+  .flow li { display: grid; grid-template-columns: 1fr; align-items: center; padding-inline: 6cqw; border-top: 1px solid rgb(255 255 255 / 0.45); animation: step 0.8s calc(0.6s + var(--i) * 0.8s) steps(1, end) forwards; }
+  .flow li:first-child { border-top: 0; }
+  .flow li:last-child { animation-name: last; }
+  .flow b { font-size: min(11cqw, 11cqh); line-height: 1; letter-spacing: -0.03em; }
+  .flow span { display: none; font-size: clamp(1rem, 1.7cqw, 1.375rem); line-height: 1.35; }
+  @container (min-width: 44rem) {
+    .flow li { grid-template-columns: 5fr 6fr; }
+    .flow span { display: block; }
+  }
+  @keyframes step { from { background: #fff; color: var(--color-blue); } to { background: transparent; color: #fff; } }
+  @keyframes last { from, to { background: #fff; color: var(--color-blue); } }
+  @media (prefers-reduced-motion: reduce) { .flow li { animation: none; } }
   .hero-frames { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: #000; z-index: 1; }
   .hero-caption { position: absolute; z-index: 2; left: 0; top: calc(100% + 0.25rem); white-space: nowrap; }
 

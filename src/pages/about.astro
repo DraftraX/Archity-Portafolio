@@ -3,15 +3,13 @@ import Layout from "../layouts/Layout.astro";
 import PageIntro from "../components/PageIntro.astro";
 import Services from "../components/Services.astro";
 import Process from "../components/Process.astro";
-import Clients from "../components/Clients.astro";
 ---
 
-<Layout title="Nosotros | Archity" description="Archity es una empresa de software en Perú, con presencia en Tarapoto y Lima. Qué hacemos y cómo trabajamos.">
+<Layout title="Nosotros | Archity" description="Archity es una empresa de software web en Perú, con presencia en Tarapoto y Lima. Qué hacemos y cómo trabajamos.">
   <PageIntro
-    title={{ es: "Una empresa de software peruana", en: "A Peruvian software company" }}
-    lead={{ es: "Archity trabaja desde Tarapoto y Lima. Desarrollamos software para empresas y mantenemos nuestros propios productos.", en: "Archity works from Tarapoto and Lima. We build software for companies and maintain our own products." }}
+    title={{ es: "Una empresa peruana de software web", en: "A Peruvian web software company" }}
+    lead={{ es: "Archity es una startup con base en Tarapoto y Lima. Desarrollamos software web, ofrecemos IA y nube para empresas, y mantenemos nuestros propios sistemas.", en: "Archity is a startup based in Tarapoto and Lima. We build web software, offer AI and cloud for companies, and maintain our own systems." }}
   />
   <Process />
   <div class="border-t border-line"><Services /></div>
-  <Clients />
 </Layout>

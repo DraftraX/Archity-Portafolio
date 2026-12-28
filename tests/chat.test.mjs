@@ -4,7 +4,7 @@ import { onRequest } from "../functions/api/chat.js";
 
 const url = "https://archity.pe/api/chat";
 const headers = { Origin: "https://archity.pe", "Content-Type": "application/json", "CF-Connecting-IP": "192.0.2.10" };
-const body = { messages: [{ role: "user", text: "¿Qué incluye AltoPlanta?" }] };
+const body = { messages: [{ role: "user", text: "¿Qué servicios ofrece Archity?" }] };
 const makeRequest = (value = body, extra = {}) => new Request(url, {
   method: "POST",
   headers: { ...headers, ...extra },
@@ -39,12 +39,12 @@ test("envía el contexto de Archity a Gemini y devuelve únicamente la respuesta
     const sent = JSON.parse(options.body);
     assert.match(sent.systemInstruction.parts[0].text, /Vinkula CRM/);
     assert.equal(sent.contents[0].parts[0].text, body.messages[0].text);
-    return Response.json({ candidates: [{ content: { parts: [{ text: "AltoPlanta conecta mapas, ventas y cuotas." }] } }] });
+    return Response.json({ candidates: [{ content: { parts: [{ text: "Archity desarrolla software a medida." }] } }] });
   };
   try {
     const response = await onRequest({ request: makeRequest(), env: { GEMINI_API_KEY: "test-key" } });
     assert.equal(response.status, 200);
-    assert.equal((await response.json()).message, "AltoPlanta conecta mapas, ventas y cuotas.");
+    assert.equal((await response.json()).message, "Archity desarrolla software a medida.");
     assert.equal(response.headers.get("Cache-Control"), "no-store");
   } finally {
     globalThis.fetch = original;
